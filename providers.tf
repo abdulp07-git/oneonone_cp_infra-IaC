@@ -6,9 +6,9 @@ terraform {
     }
   }
     backend "azurerm" {
-      resource_group_name  = "infrastructure"
-      storage_account_name = "infrastorag12"
-      container_name       = "tfstate"
+      resource_group_name  = "jc-commonResources-tf"
+      storage_account_name = "jcstatefiles1"
+      container_name       = "jcdevstate"
       key                  = "terraform.tfstate"
   }
 }
