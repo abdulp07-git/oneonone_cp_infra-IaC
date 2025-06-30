@@ -22,14 +22,14 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'terraform-service-connection'
-        backendAzureRmStorageAccountName: 'infrastorag12'
-        backendAzureRmContainerName: 'tfstate'
+        backendServiceArm: 'jc-terraform-app'
+        backendAzureRmStorageAccountName: 'jcstatefiles1'
+        backendAzureRmContainerName: 'jctfstate'
         backendAzureRmKey: 'terraform.tfstate'
     - task: AzureCLI@2
       displayName: 'Select Workspace'
       inputs:
-        azureSubscription: terraform-service-connection
+        azureSubscription: jc-terraform-app
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -42,7 +42,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-destroy -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-service-connection'
+        environmentServiceNameAzureRM: 'jc-terraform-app'
     
 - stage: destroy_dev
   dependsOn:
@@ -67,14 +67,14 @@ stages:
               inputs:
                 provider: 'azurerm'
                 command: 'init'
-                backendServiceArm: 'terraform-service-connection'
-                backendAzureRmStorageAccountName: 'infrastorag12'
-                backendAzureRmContainerName: 'tfstate'
+                backendServiceArm: 'jc-terraform-app'
+                backendAzureRmStorageAccountName: 'jcstatefiles1'
+                backendAzureRmContainerName: 'jctfstate'
                 backendAzureRmKey: 'terraform.tfstate'
             - task: AzureCLI@2
               displayName: 'Select Workspace'
               inputs:
-                azureSubscription: terraform-service-connection
+                azureSubscription: jc-terraform-app
                 scriptType: 'bash'
                 scriptLocation: 'inlineScript'
                 inlineScript: |
@@ -87,4 +87,4 @@ stages:
                 provider: 'azurerm'
                 command: 'destroy'
                 commandOptions: '-parallelism=25'
-                environmentServiceNameAzureRM: 'terraform-service-connection'
+                environmentServiceNameAzureRM: 'jc-terraform-app'
