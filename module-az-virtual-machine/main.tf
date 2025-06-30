@@ -33,8 +33,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
     caching              = "ReadWrite"
     storage_account_type = var.disk_type
   }
-
+  
   source_image_id = var.source_image_id
-
   tags = var.tags
 }

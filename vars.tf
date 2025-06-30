@@ -1,6 +1,6 @@
 variable "location" {
   type    = string
-  default = "southindia"
+  default = "centralIndia"
 }
 
 locals {

@@ -163,8 +163,9 @@ module "hub_bastion_vm" {
     resourcegroup      = module.hub_rg.name
     vm_size            = "Standard_F2"
     disk_type          = "Standard_LRS"
+    source_image_id    = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.Compute/images/jc-bastion-vm-template"
     vm_subnetid        = module.hub_subnet.subnet_out["vm-subnet"].id
-    tags               = local.common_tags
+    tags               = local.common_tags   
 }
 
 module "hub_acr" {
@@ -185,3 +186,14 @@ module "aks_hub_dns_link" {
     remotevnetid       = module.hub_vnet.id
     tags               = local.common_tags
 }
+
+/**
+module "iam" {
+    source             = "./module-az-iam"
+    name               = "jc-${local.env}"
+    acr_id             = module.hub_acr.acr_id
+    acr_readers        = [module.spoke_aks.principal_id,]
+    aks_id             = module.spoke_aks.aks_id
+    aks_admins         = [module.hub_bastion_vm.principal_id,]
+}
+*/

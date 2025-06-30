@@ -30,7 +30,7 @@ variable "vm_size" {
 
 variable "source_image_id" {
   type = string
-  default = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.Compute/images/jc-bastion-vm-template"
+  default = ""
 }
 
 variable "tags" {

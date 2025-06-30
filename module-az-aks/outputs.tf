@@ -12,3 +12,11 @@ locals {
     removeprefix   = slice(local.splitdots, length(local.splitdots) - 5, length(local.splitdots))
     dnszonenameout = join(".", local.removeprefix)
 }
+
+output "principal_id" {
+  value = azurerm_kubernetes_cluster.k8s.identity[0].principal_id
+}
+
+output "aks_id" {
+  value = azurerm_kubernetes_cluster.k8s.id
+}
