@@ -8,7 +8,7 @@ terraform {
     backend "azurerm" {
       resource_group_name  = "jc-commonResources-tf"
       storage_account_name = "jcstatefiles1"
-      container_name       = "jcdevstate"
+      container_name       = "jctfstate"
       key                  = "terraform.tfstate"
   }
 }
