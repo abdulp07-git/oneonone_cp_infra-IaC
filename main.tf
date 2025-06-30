@@ -169,7 +169,7 @@ module "hub_bastion_vm" {
 
 module "hub_acr" {
     source             = "./module-az-acr"
-    name               = "jc${local.env}"
+    name               = "jcapp${local.env}"
     location           = var.location
     resourcegroup      = module.hub_rg.name
     sku                = "Standard"
