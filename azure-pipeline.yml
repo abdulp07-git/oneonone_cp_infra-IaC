@@ -22,14 +22,14 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'terraform-service-connection'
-        backendAzureRmStorageAccountName: 'infrastorag12'
-        backendAzureRmContainerName: 'tfstate'
+        backendServiceArm: 'jc-arm'
+        backendAzureRmStorageAccountName: 'jcstatefiles1'
+        backendAzureRmContainerName: 'jcdevstate'
         backendAzureRmKey: 'terraform.tfstate'
     - task: AzureCLI@2
       displayName: 'Select Workspace'
       inputs:
-        azureSubscription: terraform-service-connection
+        azureSubscription: jc-arm
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -42,7 +42,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-out dev-tfplan -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-service-connection'
+        environmentServiceNameAzureRM: 'jc-arm'
     - task: PublishBuildArtifacts@1
       enabled: true
       displayName: 'Publish TF Plan'
@@ -73,14 +73,14 @@ stages:
               inputs:
                 provider: 'azurerm'
                 command: 'init'
-                backendServiceArm: 'terraform-service-connection'
-                backendAzureRmStorageAccountName: 'infrastorag12'
-                backendAzureRmContainerName: 'tfstate'
+                backendServiceArm: 'jc-arm'
+                backendAzureRmStorageAccountName: 'jcstatefiles1'
+                backendAzureRmContainerName: 'jcdevstate'
                 backendAzureRmKey: 'terraform.tfstate'
             - task: AzureCLI@2
               displayName: 'Select Workspace'
               inputs:
-                azureSubscription: terraform-service-connection
+                azureSubscription: jc-arm
                 scriptType: 'bash'
                 scriptLocation: 'inlineScript'
                 inlineScript: |
@@ -98,5 +98,5 @@ stages:
                 provider: 'azurerm'
                 command: 'apply'
                 commandOptions: 'dev-tfplan' 
-                environmentServiceNameAzureRM: 'terraform-service-connection'
+                environmentServiceNameAzureRM: 'jc-arm'
 
