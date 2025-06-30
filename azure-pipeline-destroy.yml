@@ -1,0 +1,90 @@
+trigger:
+- none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+- stage: terraform_destroy_plan
+  displayName: 'Destroy Plan'
+  jobs:
+  - job: tf_destroy_plan_dev
+    displayName: 'Dev Destroy Plan'
+    steps:
+    - checkout: self
+      persistCredentials: true
+    - task: TerraformInstaller@0
+      displayName: 'Install TF Source'
+      inputs:
+        terraformVersion: 'latest'
+    - task: TerraformTask@5
+      displayName: Init TF Source
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        backendServiceArm: 'terraform-service-connection'
+        backendAzureRmStorageAccountName: 'infrastorag12'
+        backendAzureRmContainerName: 'tfstate'
+        backendAzureRmKey: 'terraform.tfstate'
+    - task: AzureCLI@2
+      displayName: 'Select Workspace'
+      inputs:
+        azureSubscription: terraform-service-connection
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          if $(terraform workspace list | grep -q "${ENV}") ; then terraform workspace select ${ENV}; else terraform workspace new ${ENV}; fi
+      env: 
+        ENV: dev
+    - task: TerraformTask@5
+      displayName: TF Destroy Plan
+      inputs:
+        provider: 'azurerm'
+        command: 'plan'
+        commandOptions: '-destroy -parallelism=25'
+        environmentServiceNameAzureRM: 'terraform-service-connection'
+    
+- stage: destroy_dev
+  dependsOn:
+    - terraform_destroy_plan
+  displayName: 'Destroy DEV'
+  jobs:
+  - deployment: tf_destroy_dev
+    displayName: 'Destroy DEV'
+    environment: 'infra-dev'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: self
+              persistCredentials: true
+            - task: TerraformInstaller@0
+              displayName: 'Install TF Source'
+              inputs:
+                terraformVersion: 'latest'
+            - task: TerraformTask@5
+              displayName: Init TF Source
+              inputs:
+                provider: 'azurerm'
+                command: 'init'
+                backendServiceArm: 'terraform-service-connection'
+                backendAzureRmStorageAccountName: 'infrastorag12'
+                backendAzureRmContainerName: 'tfstate'
+                backendAzureRmKey: 'terraform.tfstate'
+            - task: AzureCLI@2
+              displayName: 'Select Workspace'
+              inputs:
+                azureSubscription: terraform-service-connection
+                scriptType: 'bash'
+                scriptLocation: 'inlineScript'
+                inlineScript: |
+                  if $(terraform workspace list | grep -q "${ENV}") ; then terraform workspace select ${ENV}; else terraform workspace new ${ENV}; fi
+              env: 
+                ENV: dev
+            - task: TerraformTask@5
+              displayName: TF Destroy
+              inputs:
+                provider: 'azurerm'
+                command: 'destroy'
+                commandOptions: '-parallelism=25'
+                environmentServiceNameAzureRM: 'terraform-service-connection'

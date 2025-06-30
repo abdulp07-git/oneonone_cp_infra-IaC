@@ -1,0 +1,102 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+- stage: terraform_plan
+  displayName: 'Plan Dev'
+  jobs:
+  - job: tf_plan_dev
+    displayName: 'TF Plan Dev'
+    steps:
+    - checkout: self
+      persistCredentials: true
+    - task: TerraformInstaller@0
+      displayName: 'Install TF Source'
+      inputs:
+        terraformVersion: 'latest'
+    - task: TerraformTask@5
+      displayName: Init TF Source
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        backendServiceArm: 'terraform-service-connection'
+        backendAzureRmStorageAccountName: 'infrastorag12'
+        backendAzureRmContainerName: 'tfstate'
+        backendAzureRmKey: 'terraform.tfstate'
+    - task: AzureCLI@2
+      displayName: 'Select Workspace'
+      inputs:
+        azureSubscription: terraform-service-connection
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          if $(terraform workspace list | grep -q "${ENV}") ; then terraform workspace select ${ENV}; else terraform workspace new ${ENV}; fi
+      env: 
+        ENV: dev
+    - task: TerraformTask@5
+      displayName: Create TF Plan
+      inputs:
+        provider: 'azurerm'
+        command: 'plan'
+        commandOptions: '-out dev-tfplan -parallelism=25'
+        environmentServiceNameAzureRM: 'terraform-service-connection'
+    - task: PublishBuildArtifacts@1
+      enabled: true
+      displayName: 'Publish TF Plan'
+      inputs:
+        PathtoPublish: '$(System.DefaultWorkingDirectory)/dev-tfplan'
+        ArtifactName: 'dev-tfplan'
+
+- stage: deploy_dev
+  dependsOn:
+    - terraform_plan
+  displayName: 'Deploy DEV'
+  jobs:
+  - deployment: tf_deploy_dev
+    displayName: 'TF Deploy DEV'
+    environment: 'infra-dev'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: self
+              persistCredentials: true
+            - task: TerraformInstaller@0
+              displayName: 'Install TF Source'
+              inputs:
+                terraformVersion: 'latest'
+            - task: TerraformTask@5
+              displayName: Init TF Source
+              inputs:
+                provider: 'azurerm'
+                command: 'init'
+                backendServiceArm: 'terraform-service-connection'
+                backendAzureRmStorageAccountName: 'infrastorag12'
+                backendAzureRmContainerName: 'tfstate'
+                backendAzureRmKey: 'terraform.tfstate'
+            - task: AzureCLI@2
+              displayName: 'Select Workspace'
+              inputs:
+                azureSubscription: terraform-service-connection
+                scriptType: 'bash'
+                scriptLocation: 'inlineScript'
+                inlineScript: |
+                  if $(terraform workspace list | grep -q "${ENV}") ; then terraform workspace select ${ENV}; else terraform workspace new ${ENV}; fi
+              env: 
+                ENV: dev
+            - task: DownloadPipelineArtifact@2
+              displayName: 'Download TF Plan'
+              inputs:
+                artifactName: 'dev-tfplan'
+                path: '$(System.DefaultWorkingDirectory)'
+            - task: TerraformTask@5
+              displayName: Run TF Apply
+              inputs:
+                provider: 'azurerm'
+                command: 'apply'
+                commandOptions: 'dev-tfplan' 
+                environmentServiceNameAzureRM: 'terraform-service-connection'
+

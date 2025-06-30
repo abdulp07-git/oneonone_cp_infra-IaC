@@ -1,116 +1,187 @@
+module "spoke_rg" {
+    source             = "./module-az-resource-group"
+    name               = "jc-${local.env}-spoke-rg"
+    location           = var.location
+    tags               = local.common_tags
+}
+
 module "hub_rg" {
-  source   = "./hub/resource_group"
-  hub_rg   = var.hub_rg
-  location = var.location
+    source             = "./module-az-resource-group"
+    name               = "jc-${local.env}-hub-rg"
+    location           = var.location
+    tags               = local.common_tags
+}
+
+# Network Componenets Starts here
+module "spoke_vnet" {
+    source             = "./module-az-virtual-network"
+    name               = "jc-${local.env}-spoke-vnet"
+    location           = var.location
+    resourcegroup      = module.spoke_rg.name
+    cidr               = var.spoke_cird_map[local.env]["vnetcidr"]
+    tags               = local.common_tags
+}
+
+module "spoke_subnet" {
+    name               = "jc-${local.env}-spoke"
+    source             = "./module-az-subnet"
+    location           = var.location
+    resourcegroup      = module.spoke_rg.name
+    vnetname           = module.spoke_vnet.name
+    subnet_map         = var.spoke_cird_map[local.env]["subnet"]
+    tags               = local.common_tags
+}
+
+module "spoke_fw_public_ip" {
+    source             = "./module-az-public-ip"
+    name               = "jc-${local.env}-spoke-fw-public-ip"
+    location           = var.location
+    resourcegroup      = module.spoke_rg.name
+    sku                = "Standard"
+    sku_tier           = "Regional"
+    tags               = local.common_tags
+}
+
+module "spoke_firewall" {
+    source             = "./module-az-network-firewall"
+    name               = "jc-${local.env}-spoke-firewall"
+    location           = var.location
+    resourcegroup      = module.spoke_rg.name
+    sku                = "AZFW_VNet"
+    sku_tier           = "Standard"
+    subnet             = module.spoke_subnet.subnet_out["AzureFirewallSubnet"].id
+    publicip           = module.spoke_fw_public_ip.id
+    tags               = local.common_tags
+}
+
+module "spoke_firewall_rule" {
+    source             = "./module-firewall-rule"
+    resourcegroup      = module.spoke_rg.name
+    fwname             = module.spoke_firewall.name
+    region             = var.location
+    source_subnet      = var.spoke_cird_map[local.env]["vnetcidr"]
+}
+
+module "spoke_route_table" {
+    source             = "./module-az-route-table"
+    name               = "jc-${local.env}-spoke-route-table"
+    location           = var.location
+    resourcegroup      = module.spoke_rg.name
+    fwpublicip         = "${module.spoke_fw_public_ip.ip}/32"
+    fwprivateip        = module.spoke_firewall.privateip
+    subnetid           = module.spoke_subnet.subnet_out["aks-subnet"].id
+    tags               = local.common_tags
+}
+
+module "spoke_aks" {
+    source             = "./module-az-aks"
+    name               = "jc-${local.env}-spoke-aks"
+    location           = var.location
+    resourcegroup      = module.spoke_rg.name
+    vmsize             = "Standard_D2s_v3"
+    min_node_count     = 1
+    max_node_count     = 3
+    aksversion         = "1.32.4"
+    sku                = "Standard"
+    subnetid           = module.spoke_subnet.subnet_out["aks-subnet"].id
+    aks_svc_cidr       = var.spoke_cird_map[local.env]["aks_svc_cidr"]
+    aks_svc_dns_ip     = var.spoke_cird_map[local.env]["aks_svc_dns_ip"]
+    tags               = local.common_tags
+    depends_on         = [ module.spoke_route_table, module.spoke_firewall_rule ]
 }
 
 module "hub_vnet" {
-  source            = "./hub/vnet"
-  hub_name_vnet     = var.hub_name_vnet
-  location          = var.location
-  hub_rg            = module.hub_rg.hub_rg_name
-  hub_address_space = ["10.0.0.0/16"]
-
-  subnets = {
-    waf-subnet     = { name = "waf-subnet", address_prefix = "10.0.1.0/24" }
-    backend-subnet = { name = "backend-subnet", address_prefix = "10.0.2.0/24" }
-  }
+    source             = "./module-az-virtual-network"
+    name               = "jc-${local.env}-hub-vnet"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    cidr               = var.hub_cird_map[local.env]["vnetcidr"]
+    tags               = local.common_tags
 }
 
-
-module "app_gateway" {
-  source               = "./hub/app_gateway"
-  location             = var.location
-  resource_group_name  = module.hub_rg.hub_rg_name
-  gateway_name         = "app-gateway"
-  public_ip_name       = "app-gateway-ip"
-  waf_subnet_id        = module.hub_vnet.waf_subnet_id
+module "hub_subnet" {
+    name               = "jc-${local.env}-hub"
+    source             = "./module-az-subnet"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    vnetname           = module.hub_vnet.name
+    subnet_map         = var.hub_cird_map[local.env]["subnet"]
+    tags               = local.common_tags
 }
 
-
-## Client VNet Creation 
-
-module "client_rg" {
-  source   = "./client_spoke/resource_group"
-  client_rg   = var.client_rg
-  location = var.location
+module "hub_spoke_peering" {
+    source                       = "./module-az-peering"
+    name                         = "jc-${local.env}-hub-spoke-peering"
+    location                     = var.location
+    resourcegroup                = module.hub_rg.name
+    vnetname                     = module.hub_vnet.name
+    remotevnetid                 = module.spoke_vnet.id
+    allow_virtual_network_access = true
+    allow_forwarded_traffic      = true
+    allow_gateway_transit        = true
+    use_remote_gateways          = false
 }
 
-module "client_vnet" {
-  source             = "./client_spoke/vnet"
-  client_name_vnet   = var.client_name_vnet
-  location           = var.location
-  client_rg          = module.client_rg.client_rg_name
-  client_address_space = ["10.1.0.0/16"]
-
-  subnets = {
-    VM-subnet       = { name = "VM-subnet", address_prefix = "10.1.1.0/24" }
-    cluster-subnet  = { name = "cluster-subnet", address_prefix = "10.1.2.0/24" }
-  }
+module "spoke_hub_peering" {
+    source                       = "./module-az-peering"
+    name                         = "jc-${local.env}-spoke-hub-peering"
+    location                     = var.location
+    resourcegroup                = module.spoke_rg.name
+    vnetname                     = module.spoke_vnet.name
+    remotevnetid                 = module.hub_vnet.id
+    allow_virtual_network_access = true
+    allow_forwarded_traffic      = false
+    allow_gateway_transit        = false
+    use_remote_gateways          = false
 }
 
-
-## Creating Client VNet - VM
-
-#module "client_vm" {
-#  source               = "./client_spoke/vm"
-#  location             = var.location
-#  resource_group_name  = module.client_rg.client_rg_name
-#  virtual_network_name = module.client_vnet.client_name_vnet
-#  subnet_name          = "VM-subnet"
-#  vm_name              = "client-vm"
-#  vm_size              = "Standard_B1s"
-#  admin_username       = var.client_vm_user
-#  admin_password       = var.client_vm_password
-#  image_offer          = "0001-com-ubuntu-server-jammy"
-#  image_publisher      = "Canonical"
-#  image_sku            = "22_04-lts"
-#  image_version        = "latest"
-#  client_vm_user = var.client_vm_user
-#  client_vm_password = var.client_vm_password
-#}
-
-
-## VNet Peering
-
-module "peering_hub_to_client" {
-  source = "./vnet_peering/hub_and_client"
-  hub_rg = var.hub_rg
-  hub_name_vnet = var.hub_name_vnet
-  hub_vnet_id = module.hub_vnet.vnet_id
-  client_rg = var.client_rg
-  client_name_vnet = var.client_name_vnet
-  client_vnet_id = module.client_vnet.vnet_id
-
-  
+module "hub_bastion_public_ip" {
+    source             = "./module-az-public-ip"
+    name               = "jc-${local.env}-hub-bastion-public-ip"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    sku                = "Standard"
+    sku_tier           = "Regional"
+    tags               = local.common_tags
 }
 
-## Testing Purpuse creating VM in Hub VNet
-
-module "hub_vm" {
-  source               = "./hub/vm"
-  location             = var.location
-  resource_group_name  = module.hub_rg.hub_rg_name
-  virtual_network_name = module.hub_vnet.hub_name_vnet
-  subnet_name          = "backend-subnet"  # mentioned directly
-  vm_name              = "hub-vm"
-  vm_size              = "Standard_B1s"
-  admin_username       = var.client_vm_user
-  admin_password       = var.client_vm_password
-  image_offer          = "0001-com-ubuntu-server-jammy"
-  image_publisher      = "Canonical"
-  image_sku            = "22_04-lts"
-  image_version        = "latest"
-  client_vm_user       = var.client_vm_user
-  client_vm_password   = var.client_vm_password
+module "hub_bastion_host" {
+    source             = "./module-az-bastion"
+    name               = "jc-${local.env}-bastion"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    sku                = "Standard"
+    bastion_subnetid   = module.hub_subnet.subnet_out["AzureBastionSubnet"].id
+    publicip           = module.hub_bastion_public_ip.id
+    tags               = local.common_tags
 }
 
-
-##Added for reference
-
-data "azurerm_subnet" "backend-subnet" {
-  name                 = "backend-subnet"  # Make sure this matches the subnet name from the hub_vnet module
-  resource_group_name  = var.hub_rg
-  virtual_network_name = module.hub_vnet.hub_name_vnet
+module "hub_bastion_vm" {
+    source             = "./module-az-virtual-machine"
+    name               = "jc-${local.env}-bastion-vm"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    vm_size            = "Standard_F2"
+    disk_type          = "Standard_LRS"
+    vm_subnetid        = module.hub_subnet.subnet_out["vm-subnet"].id
+    tags               = local.common_tags
 }
 
+module "hub_acr" {
+    source             = "./module-az-acr"
+    name               = "jc${local.env}"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    sku                = "Standard"
+    tags               = local.common_tags
+}
+
+module "aks_hub_dns_link" {
+    source             = "./module-az-dns-zone-link"
+    name               = "jc-${local.env}-aks-hub"
+    location           = var.location
+    resourcegroup      = module.spoke_aks.noderg
+    dnszonename        = module.spoke_aks.dnszonename
+    remotevnetid       = module.hub_vnet.id
+    tags               = local.common_tags
+}
