@@ -22,14 +22,14 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'jc-terraform-app'
+        backendServiceArm: 'terraform-jc-app'
         backendAzureRmStorageAccountName: 'jcstatefiles1'
         backendAzureRmContainerName: 'jctfstate'
         backendAzureRmKey: 'terraform.tfstate'
     - task: AzureCLI@2
       displayName: 'Select Workspace'
       inputs:
-        azureSubscription: jc-terraform-app
+        azureSubscription: terraform-jc-app
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -42,7 +42,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-destroy -parallelism=25'
-        environmentServiceNameAzureRM: 'jc-terraform-app'
+        environmentServiceNameAzureRM: 'terraform-jc-app'
     
 - stage: destroy_dev
   dependsOn:
@@ -67,14 +67,14 @@ stages:
               inputs:
                 provider: 'azurerm'
                 command: 'init'
-                backendServiceArm: 'jc-terraform-app'
+                backendServiceArm: 'terraform-jc-app'
                 backendAzureRmStorageAccountName: 'jcstatefiles1'
                 backendAzureRmContainerName: 'jctfstate'
                 backendAzureRmKey: 'terraform.tfstate'
             - task: AzureCLI@2
               displayName: 'Select Workspace'
               inputs:
-                azureSubscription: jc-terraform-app
+                azureSubscription: terraform-jc-app
                 scriptType: 'bash'
                 scriptLocation: 'inlineScript'
                 inlineScript: |
@@ -87,4 +87,4 @@ stages:
                 provider: 'azurerm'
                 command: 'destroy'
                 commandOptions: '-parallelism=25'
-                environmentServiceNameAzureRM: 'jc-terraform-app'
+                environmentServiceNameAzureRM: 'terraform-jc-app'
