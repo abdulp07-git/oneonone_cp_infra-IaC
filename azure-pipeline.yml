@@ -24,7 +24,7 @@ stages:
         command: 'init'
         backendServiceArm: 'terraform-jc-app'
         backendAzureRmStorageAccountName: 'jcstatefiles1'
-        backendAzureRmContainerName: 'jcdevstate'
+        backendAzureRmContainerName: 'jctfstate'
         backendAzureRmKey: 'terraform.tfstate'
     - task: AzureCLI@2
       displayName: 'Select Workspace'
@@ -75,7 +75,7 @@ stages:
                 command: 'init'
                 backendServiceArm: 'terraform-jc-app'
                 backendAzureRmStorageAccountName: 'jcstatefiles1'
-                backendAzureRmContainerName: 'jcdevstate'
+                backendAzureRmContainerName: 'jctfstate'
                 backendAzureRmKey: 'terraform.tfstate'
             - task: AzureCLI@2
               displayName: 'Select Workspace'
