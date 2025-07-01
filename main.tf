@@ -262,6 +262,7 @@ module "hub-api" {
   display-name          = "root-api"
   path                  = ""
   protocols             = ["http", "https"]
+  depends_on            = [ module.hub_apim ]
 }
 
 module "hub-api-operation" {
@@ -270,6 +271,7 @@ module "hub-api-operation" {
   api-name              = module.hub-api.api-name
   resourcegroup         = module.hub_rg.name
   api_operations        = var.api_operations
+  depends_on            = [ module.hub-api ]
 }
 
 module "hub-api-policy" {
@@ -278,6 +280,7 @@ module "hub-api-policy" {
   api-name              = module.hub-api.api-name
   resourcegroup         = module.hub_rg.name
   api_operations        = var.api_operations
+  depends_on            = [ module.hub-api-operation ]
 }
 
 module "hub_appgw_public_ip" {
