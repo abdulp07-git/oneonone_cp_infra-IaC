@@ -242,6 +242,45 @@ module "vm_aks_admin_role" {
     role               = "Azure Kubernetes Service Cluster Admin Role"
 }
 
+module "hub_apim" {
+  source                = "./module-az-apim"
+  name                  = "jc-${local.env}"
+  location              = var.location
+  resourcegroup         = module.hub_rg.name
+  apim-subnet           = module.hub_subnet.subnet_out["apim-subnet"].id
+  publisher-name        = "jc"
+  publisher-email       = "jc@jaspercolin.com"
+  apim-sku              = "Developer_1"
+}
+
+module "hub-api" {
+  source                = "./module-az-api"
+  name                  = "root-api"
+  resourcegroup         = module.hub_rg.name
+  apim-name             = module.hub_apim.apim-name
+  revision              = "1"
+  display-name          = "root-api"
+  path                  = ""
+  protocols             = ["http", "https"]
+  depends_on            = [ azurerm_api_management ]
+}
+
+module "hub-api-operation" {
+  source                = "./module-az-api-operation"
+  apim-name             = module.hub_apim.apim-name
+  api-name              = module.hub-api.api-name
+  resourcegroup         = module.hub_rg.name
+  api_operations        = var.api_operations
+}
+
+module "hub-api-policy" {
+  source                = "./module-az-api-operation-policy"
+  apim-name             = module.hub_apim.apim-name
+  api-name              = module.hub-api.api-name
+  resourcegroup         = module.hub_rg.name
+  api_operations        = var.api_operations
+}
+
 module "hub_appgw_public_ip" {
     source             = "./module-az-public-ip"
     name               = "jc-${local.env}-hub-appgw-public-ip"
