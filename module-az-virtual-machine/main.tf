@@ -34,6 +34,12 @@ resource "azurerm_linux_virtual_machine" "vm" {
     storage_account_type = var.disk_type
   }
   
-  source_image_id = var.source_image_id
+  source_image_reference {
+    publisher = "Canonical"
+    offer     = "0001-com-ubuntu-server-jammy"
+    sku       = "22_04-lts"
+    version   = "latest"
+  }
+
   tags = var.tags
 }
