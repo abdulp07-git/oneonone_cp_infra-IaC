@@ -33,3 +33,13 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "vm-username" {
+  type = string
+  default = ""
+}
+
+variable "vm-password" {
+  type = string
+  default = ""
+}

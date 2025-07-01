@@ -59,7 +59,7 @@ module "spoke_firewall_rule" {
     resourcegroup      = module.spoke_rg.name
     fwname             = module.spoke_firewall.name
     region             = var.location
-    source_subnet      = var.spoke_cird_map[local.env]["vnetcidr"]
+    source_subnet      = [var.spoke_cird_map[local.env]["subnet"]["aks-subnet"]["cidr_block"],]
 }
 
 module "spoke_route_table" {
@@ -156,6 +156,18 @@ module "hub_bastion_host" {
     tags               = local.common_tags
 }
 
+module "vm-username" {
+    source      = "./module-keyvault-data"
+    secret_name = "vm-username"
+    keyvault_id = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
+}
+
+module "vm-password" {
+    source      = "./module-keyvault-data"
+    secret_name = "vm-password"
+    keyvault_id = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
+}
+
 module "hub_bastion_vm" {
     source             = "./module-az-virtual-machine"
     name               = "jc-${local.env}-bastion-vm"
@@ -163,8 +175,10 @@ module "hub_bastion_vm" {
     resourcegroup      = module.hub_rg.name
     vm_size            = "Standard_F2"
     disk_type          = "Standard_LRS"
+    vm-username        = module.vm-username.value
+    vm-password        = module.vm-password.value
     vm_subnetid        = module.hub_subnet.subnet_out["vm-subnet"].id
-    tags               = local.common_tags   
+    tags               = local.common_tags
 }
 
 module "hub_acr" {
@@ -186,13 +200,47 @@ module "aks_hub_dns_link" {
     tags               = local.common_tags
 }
 
-/**
-module "iam" {
-    source             = "./module-az-iam"
-    name               = "jc-${local.env}"
-    acr_id             = module.hub_acr.acr_id
-    acr_readers        = [module.spoke_aks.principal_id,]
-    aks_id             = module.spoke_aks.aks_id
-    aks_admins         = [module.hub_bastion_vm.principal_id,]
+module "spoke_aks_acr_pull_role" {
+    source             = "./module-az-role-assignment"
+    scope_id           = module.hub_acr.acr_id
+    object_id          = module.spoke_aks.principal_id
+    role               = "AcrPull"
 }
-*/
+
+module "vm_aks_admin_role" {
+    source             = "./module-az-role-assignment"
+    scope_id           = module.spoke_aks.aks_id
+    object_id          = module.hub_bastion_vm.principal_id
+    role               = "Azure Kubernetes Service Cluster Admin Role"
+}
+
+module "hub_appgw_public_ip" {
+    source             = "./module-az-public-ip"
+    name               = "jc-${local.env}-hub-appgw-public-ip"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    sku                = "Standard"
+    sku_tier           = "Regional"
+    tags               = local.common_tags
+}
+
+module "cert_password" {
+    source      = "./module-keyvault-data"
+    secret_name = "ssl-password"
+    keyvault_id = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
+}
+
+module "hub_app_gw" {
+    source             = "./module-az-application-gateway"
+    name               = "jc-${local.env}"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    sku_tier           = "Standard_v2"
+    capacity           = 2
+    apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
+    appgw_publicip     = module.hub_appgw_public_ip.id
+    backendfqdns       = ["apim.app.mear.in"]
+    http_host_names    = ["app.mear.in"]
+    cert_data          = filebase64("${path.cwd}/cert.pfx")
+    cert_password      = module.cert_password.value
+}

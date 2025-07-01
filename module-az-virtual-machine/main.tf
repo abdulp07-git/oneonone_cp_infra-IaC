@@ -17,8 +17,8 @@ resource "azurerm_linux_virtual_machine" "vm" {
   resource_group_name = var.resourcegroup
   location            = var.location
   size                = var.vm_size
-  admin_username      = "jcadmin"
-  admin_password      = "JcAdmin@!900333"
+  admin_username      = var.vm-username
+  admin_password      = var.vm-password
   disable_password_authentication = false
 
   network_interface_ids = [
@@ -33,7 +33,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
     caching              = "ReadWrite"
     storage_account_type = var.disk_type
   }
-  
+
   source_image_reference {
     publisher = "Canonical"
     offer     = "0001-com-ubuntu-server-jammy"

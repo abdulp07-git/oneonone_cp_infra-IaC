@@ -1,6 +1,6 @@
 variable "location" {
   type    = string
-  default = "South India"
+  default = "southindia"
 }
 
 locals {
@@ -53,20 +53,16 @@ variable "hub_cird_map" {
           cidr_block = "10.1.16.0/20"
           is_nsg  = true
         },
-        apptier-subnet = {
+        vpn-subnet = {
           cidr_block = "10.1.32.0/20"
           is_nsg  = true
         },
-        vpn-subnet = {
+        apgw-subnet = {
           cidr_block = "10.1.48.0/20"
           is_nsg  = true
         },
-        apgw-subnet = {
-          cidr_block = "10.1.64.0/20"
-          is_nsg  = true
-        },
         apim-subnet = {
-          cidr_block = "10.1.80.0/20"
+          cidr_block = "10.1.64.0/20"
           is_nsg  = true
         },
       }
