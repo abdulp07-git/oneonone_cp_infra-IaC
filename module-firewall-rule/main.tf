@@ -12,7 +12,7 @@ resource "azurerm_firewall_network_rule_collection" "networkrule" {
     rule {
     name = "konnectivity-agent-udp"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     destination_ports = [
       "1194",
@@ -30,7 +30,7 @@ resource "azurerm_firewall_network_rule_collection" "networkrule" {
   rule {
     name = "konnectivity-agent-tcp"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     destination_ports = [
       "9000",
@@ -48,7 +48,7 @@ resource "azurerm_firewall_network_rule_collection" "networkrule" {
    rule {
     name = "ntp"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     destination_ports = [
       "123",
@@ -76,7 +76,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
   rule {
     name = "konnectivity-agent"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     target_fqdns = [
       "*.hcp.${var.region}.azmk8s.io",
@@ -91,7 +91,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
   rule {
     name = "mcr"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     target_fqdns = [
       "mcr.microsoft.com",
@@ -106,7 +106,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
     rule {
     name = "mcrstg"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     target_fqdns = [
       "*.data.mcr.microsoft.com", 
@@ -122,7 +122,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
   rule {
     name = "azapi"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     target_fqdns = [
       "management.azure.com"
@@ -137,7 +137,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
   rule {
     name = "entra"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     target_fqdns = [
       "login.microsoftonline.com"
@@ -152,7 +152,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
   rule {
     name = "azpackages"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     target_fqdns = [
       "packages.microsoft.com"
@@ -167,7 +167,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
   rule {
     name = "cnimirror"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     target_fqdns = [
       "acs-mirror.azureedge.net"
@@ -182,7 +182,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
   rule {
     name = "cnipackages"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     target_fqdns = [
       "packages.aks.azure.com"
@@ -198,7 +198,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
    rule {
     name = "sampleruledockerio"
 
-    source_addresses = var.source_subnet
+    source_addresses =["*"]
 
     target_fqdns = [
       "*.docker.io",
