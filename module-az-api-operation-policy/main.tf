@@ -4,5 +4,5 @@ resource "azurerm_api_management_api_operation_policy" "policies" {
   api_management_name   = var.apim-name
   resource_group_name   = var.resourcegroup
   operation_id          = each.value.name
-  xml_content           = file("../api-policies/${each.value.policy}")
+  xml_content           = file("${path.cwd}/${each.value.policy}")
 }
