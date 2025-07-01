@@ -262,7 +262,6 @@ module "hub-api" {
   display-name          = "root-api"
   path                  = ""
   protocols             = ["http", "https"]
-  depends_on            = [ azurerm_api_management ]
 }
 
 module "hub-api-operation" {
