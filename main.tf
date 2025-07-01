@@ -163,7 +163,6 @@ module "hub_bastion_vm" {
     resourcegroup      = module.hub_rg.name
     vm_size            = "Standard_F2"
     disk_type          = "Standard_LRS"
-    source_image_id    = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.Compute/images/jc-bastion-vm-template"
     vm_subnetid        = module.hub_subnet.subnet_out["vm-subnet"].id
     tags               = local.common_tags   
 }
