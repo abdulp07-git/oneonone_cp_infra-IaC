@@ -19,23 +19,32 @@ locals {
 variable "spoke_cird_map" {
   default = {
     dev = {
-      vnetcidr = ["10.0.0.0/16"],
+      vnetcidr        = ["10.0.0.0/16"],
+      aks_svc_cidr    = ["10.0.48.0/20"],
+      aks_svc_dns_ip  =  "10.0.48.10",
       subnet = {
         AzureFirewallSubnet = {
           cidr_block = "10.0.0.0/20"
           is_nsg  = false
+          delegation = {}
         },
         aks-subnet = {
           cidr_block = "10.0.16.0/20"
           is_nsg  = true
+          delegation = {}
         },
         db-subnet = {
           cidr_block = "10.0.32.0/20"
           is_nsg  = true
+          delegation = {
+            name = "postgresdelegation"
+            service = "Microsoft.DBforPostgreSQL/flexibleServers"
+            actions = [
+              "Microsoft.Network/virtualNetworks/subnets/join/action",
+            ]
+          }
         },
       },
-      aks_svc_cidr =  ["10.0.48.0/20"],
-      aks_svc_dns_ip =  "10.0.48.10",
     }
   }
 }
@@ -48,22 +57,27 @@ variable "hub_cird_map" {
         AzureBastionSubnet = {
           cidr_block = "10.1.0.0/20"
           is_nsg  = true
+          delegation = {}
         },
         vm-subnet = {
           cidr_block = "10.1.16.0/20"
           is_nsg  = true
+          delegation = {}
         },
         vpn-subnet = {
           cidr_block = "10.1.32.0/20"
           is_nsg  = true
+          delegation = {}
         },
         apgw-subnet = {
           cidr_block = "10.1.48.0/20"
           is_nsg  = true
+          delegation = {}
         },
         apim-subnet = {
           cidr_block = "10.1.64.0/20"
           is_nsg  = true
+          delegation = {}
         },
       }
     }

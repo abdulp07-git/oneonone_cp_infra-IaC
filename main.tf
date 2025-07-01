@@ -90,6 +90,34 @@ module "spoke_aks" {
     depends_on         = [ module.spoke_route_table, module.spoke_firewall_rule ]
 }
 
+module "postgres_db_username" {
+    source      = "./module-keyvault-data"
+    secret_name = "postgres-admin"
+    keyvault_id = "/subscriptions/8d22a2ec-37a8-403c-9099-e02440d503bb/resourceGroups/infrastructure/providers/Microsoft.KeyVault/vaults/infra-kv-jc-01"
+}
+
+module "postgres_db_password" {
+    source      = "./module-keyvault-data"
+    secret_name = "postgres-passwd"
+    keyvault_id = "/subscriptions/8d22a2ec-37a8-403c-9099-e02440d503bb/resourceGroups/infrastructure/providers/Microsoft.KeyVault/vaults/infra-kv-jc-01"
+}
+
+module "spoke_postgres_db" {
+    source             = "./module-az-postgres-db"
+    name               = "jc-${local.env}"
+    location           = var.location
+    resourcegroup      = module.spoke_rg.name
+    dbversion          = "14"
+    sku_name           = "GP_Standard_D4s_v3"
+    subnetid           = module.spoke_subnet.subnet_out["db-subnet"].id
+    vnetid             = module.spoke_vnet.id
+    storagesize        = "32768"
+    zone               = 1
+    adminusername      = module.postgres_db_username.value
+    adminpassword      = module.postgres_db_password.value
+    tags               = local.common_tags
+}
+
 module "hub_vnet" {
     source             = "./module-az-virtual-network"
     name               = "jc-${local.env}-hub-vnet"

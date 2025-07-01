@@ -5,6 +5,18 @@ resource "azurerm_subnet" "subnet" {
     resource_group_name  = var.resourcegroup
     virtual_network_name = var.vnetname
     address_prefixes     = [each.value.cidr_block]
+
+   dynamic "delegation" {
+    for_each = length(keys(each.value.delegation)) != 0 ? [each.value.delegation] : []
+
+    content {
+      name    = delegation.value.name
+      service_delegation {
+        name    = delegation.value.service
+        actions = delegation.value.actions
+      }
+    }
+  }
 }
 
 resource "azurerm_network_security_group" "default-subnet-nsg" {
