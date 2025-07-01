@@ -28,11 +28,6 @@ variable "vm_size" {
   default = ""
 }
 
-variable "source_image_id" {
-  type = string
-  default = ""
-}
-
 variable "tags" {
   description = ""
   type        = map(string)
