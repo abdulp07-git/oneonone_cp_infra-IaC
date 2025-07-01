@@ -19,7 +19,7 @@ resource "azurerm_firewall_network_rule_collection" "networkrule" {
     ]
 
     destination_addresses = [
-      "AzureCloud.${var.region}"
+      "AzureCloud"
     ]
 
     protocols = [
@@ -37,7 +37,7 @@ resource "azurerm_firewall_network_rule_collection" "networkrule" {
     ]
 
     destination_addresses = [
-      "AzureCloud.${var.region}"
+      "AzureCloud"
     ]
 
     protocols = [
@@ -79,7 +79,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
     source_addresses =["*"]
 
     target_fqdns = [
-      "*.hcp.${var.region}.azmk8s.io",
+      "*.hcp.azmk8s.io",
     ]
 
     protocol {
