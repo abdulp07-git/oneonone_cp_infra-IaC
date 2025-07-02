@@ -118,6 +118,17 @@ module "spoke_postgres_db" {
     tags               = local.common_tags
 }
 
+
+module "postgres_hub_dns_link" {
+    source             = "./module-az-dns-zone-link"
+    name               = "jc-${local.env}-postgres-hub"
+    location           = var.location
+    resourcegroup      = module.spoke_rg.name
+    dnszonename        = module.spoke_postgres_db.postgres-pvt-dns
+    remotevnetid       = module.hub_vnet.id
+    tags               = local.common_tags
+}
+
 module "hub_vnet" {
     source             = "./module-az-virtual-network"
     name               = "jc-${local.env}-hub-vnet"
