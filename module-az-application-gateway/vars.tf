@@ -43,6 +43,16 @@ variable "cert_password" {
   default = ""
 }
 
+variable "priority" {
+  type    = string
+  default = ""
+}
+
+variable "probepath" {
+  type    = string
+  default = ""
+}
+
 variable "backendfqdns" {
   type    = list(string)
   default = []
@@ -53,13 +63,13 @@ variable "http_host_names" {
   default = []
 }
 
-
 locals {
   backend_address_pool_name      = "${var.name}-beap"
   frontend_port_name             = "${var.name}-feport"
   frontend_ip_configuration_name = "${var.name}-feip"
   http_setting_name              = "${var.name}-be-htst"
-  listener_name                  = "${var.name}-httplstn"
+  listener_name                  = "${var.name}-httpslstn"
   request_routing_rule_name      = "${var.name}-rqrt"
   redirect_configuration_name    = "${var.name}-rdrcfg"
+  be-health-probe                = "be-health-probe"
 }

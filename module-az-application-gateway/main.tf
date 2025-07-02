@@ -33,12 +33,12 @@ resource "azurerm_application_gateway" "network" {
   backend_http_settings {
     name                  = local.http_setting_name
     cookie_based_affinity = "Disabled"
-    path                  = "/path1/"
     port                  = 443
     protocol              = "Https"
     request_timeout       = 60
     pick_host_name_from_backend_address = false
-    host_name = null
+    host_name             = null
+    probe_name            = local.be-health-probe
   }
 
   ssl_certificate {
@@ -58,10 +58,26 @@ resource "azurerm_application_gateway" "network" {
 
   request_routing_rule {
     name                       = local.request_routing_rule_name
-    priority                   = 9
+    priority                   = var.priority
     rule_type                  = "Basic"
     http_listener_name         = local.listener_name
     backend_address_pool_name  = local.backend_address_pool_name
     backend_http_settings_name = local.http_setting_name
   }
+
+  probe {
+    name              = local.be-health-probe
+    host              = var.http_host_names[0]
+    interval          = 120
+    timeout           = 120
+    unhealthy_threshold  = 3
+    path                                      = var.probepath
+    pick_host_name_from_backend_http_settings = false
+    protocol                                  = "Https"
+    
+    match {
+      status_code = ["200-399"]
+    }
+  }
+
 }

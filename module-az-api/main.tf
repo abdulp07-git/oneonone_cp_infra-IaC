@@ -6,4 +6,5 @@ resource "azurerm_api_management_api" "api" {
   display_name          = var.display-name
   path                  = var.path
   protocols             = var.protocols
+  subscription_required = false 
 }

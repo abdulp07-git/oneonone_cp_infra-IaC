@@ -15,7 +15,7 @@ resource "azurerm_postgresql_flexible_server" "postgresql" {
 
   sku_name   = var.sku_name
   depends_on = [azurerm_private_dns_zone_virtual_network_link.dns-link]
-
+  tags = var.tags
 }
 
 resource "azurerm_private_dns_zone" "postgres-pvt-dns" {
@@ -24,8 +24,9 @@ resource "azurerm_private_dns_zone" "postgres-pvt-dns" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "dns-link" {
-  name                  = "exampleVnetZone.com"
+  name                  = "${var.name}-postgresql-dns-link"
   private_dns_zone_name = azurerm_private_dns_zone.postgres-pvt-dns.name
   virtual_network_id    = var.vnetid
   resource_group_name   = var.resourcegroup
+  tags = var.tags
 }

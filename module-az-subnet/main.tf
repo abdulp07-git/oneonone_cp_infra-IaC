@@ -5,7 +5,7 @@ resource "azurerm_subnet" "subnet" {
     resource_group_name  = var.resourcegroup
     virtual_network_name = var.vnetname
     address_prefixes     = [each.value.cidr_block]
-
+    service_endpoints    = each.value.service_endpoints
    dynamic "delegation" {
     for_each = length(keys(each.value.delegation)) != 0 ? [each.value.delegation] : []
 

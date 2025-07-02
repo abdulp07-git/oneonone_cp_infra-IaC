@@ -27,11 +27,13 @@ variable "spoke_cird_map" {
           cidr_block = "10.0.0.0/20"
           is_nsg  = false
           delegation = {}
+          service_endpoints = []
         },
         aks-subnet = {
           cidr_block = "10.0.16.0/20"
           is_nsg  = true
           delegation = {}
+          service_endpoints = []
         },
         db-subnet = {
           cidr_block = "10.0.32.0/20"
@@ -43,6 +45,7 @@ variable "spoke_cird_map" {
               "Microsoft.Network/virtualNetworks/subnets/join/action",
             ]
           }
+          service_endpoints = ["Microsoft.Storage"]
         },
       },
     }
@@ -58,33 +61,36 @@ variable "hub_cird_map" {
           cidr_block = "10.1.0.0/20"
           is_nsg  = true
           delegation = {}
+          service_endpoints = []
         },
         vm-subnet = {
           cidr_block = "10.1.16.0/20"
           is_nsg  = true
           delegation = {}
+          service_endpoints = []
         },
         vpn-subnet = {
           cidr_block = "10.1.32.0/20"
           is_nsg  = true
           delegation = {}
+          service_endpoints = []
         },
         apgw-subnet = {
           cidr_block = "10.1.48.0/20"
           is_nsg  = true
           delegation = {}
+          service_endpoints = []
         },
         apim-subnet = {
           cidr_block = "10.1.64.0/20"
           is_nsg  = true
           delegation = {}
+          service_endpoints = []
         },
       }
     }
   }
 }
-
-
 
 variable "api_operations" {
   default = [
@@ -126,10 +132,3 @@ variable "api_operations" {
   }
 ]
 }
-
-
-
-
-
-
-

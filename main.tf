@@ -112,7 +112,7 @@ module "spoke_postgres_db" {
     subnetid           = module.spoke_subnet.subnet_out["db-subnet"].id
     vnetid             = module.spoke_vnet.id
     storagesize        = "32768"
-    zone               = 1
+    zone               = ""
     adminusername      = module.postgres_db_username.value
     adminpassword      = module.postgres_db_password.value
     tags               = local.common_tags
@@ -246,11 +246,15 @@ module "hub_apim" {
   source                = "./module-az-apim"
   name                  = "jc-${local.env}"
   location              = var.location
-  resourcegroup         = module.hub_rg.name
+  resourcegroup         = module.hub_rg
+  domain-name           = "intodepth.in"
+  cert_data             = filebase64("${path.cwd}/cert.pfx")
+  cert_password         = module.cert_password.value
   apim-subnet           = module.hub_subnet.subnet_out["apim-subnet"].id
   publisher-name        = "jc"
   publisher-email       = "jc@jaspercolin.com"
   apim-sku              = "Developer_1"
+  tags                  = local.common_tags
 }
 
 module "hub-api" {
@@ -308,8 +312,11 @@ module "hub_app_gw" {
     capacity           = 2
     apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
     appgw_publicip     = module.hub_appgw_public_ip.id
-    backendfqdns       = ["apim.app.mear.in"]
-    http_host_names    = ["app.mear.in"]
+    backendfqdns       = [trimprefix(module.hub_apim.gateway-url, "https://")]
+    http_host_names    = ["*.intodepth.in"]
+    probepath          = "/api/cms/v1/health"
+    priority           = 1
     cert_data          = filebase64("${path.cwd}/cert.pfx")
     cert_password      = module.cert_password.value
 }
+

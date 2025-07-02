@@ -13,6 +13,21 @@ variable "name" {
   default = ""
 }
 
+variable "domain-name" {
+  type = string
+  default = ""
+}
+
+variable "cert_data" {
+  type = string
+  default = "value"
+}
+
+variable "cert_password" {
+  type = string
+  default = ""
+}
+
 variable "apim-subnet" {
   type = string
   default = ""
@@ -33,4 +48,8 @@ variable "apim-sku" {
   default = ""
 }
 
-
+variable "tags" {
+  description = ""
+  type        = map(string)
+  default     = {}
+}
