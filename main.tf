@@ -242,7 +242,7 @@ module "aks_hub_dns_link" {
 module "spoke_aks_acr_pull_role" {
     source             = "./module-az-role-assignment"
     scope_id           = module.hub_acr.acr_id
-    object_id          = module.spoke_aks.principal_id
+    object_id          = module.spoke_aks.kubelet-identity
     role               = "AcrPull"
 }
 
