@@ -284,7 +284,7 @@ module "hub-api" {
   revision              = "1"
   display-name          = "root-api"
   path                  = ""
-  protocols             = ["http"]
+  protocols             = ["http", "https"]
   depends_on            = [ module.hub_apim ]
 }
 
@@ -331,7 +331,7 @@ module "hub_app_gw" {
     capacity           = 2
     apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
     appgw_publicip     = module.hub_appgw_public_ip.id
-    backendfqdns       = [trimprefix(module.hub_apim.gateway-url, "https://")]
+    backendfqdns       = module.hub_apim.apim-pvt-ip
     http_host_names    = ["admin.intodepth.in"]
     probepath          = "/api/trial-and-demo/v1/health"
     probedomain        = "admin.intodepth.in"
