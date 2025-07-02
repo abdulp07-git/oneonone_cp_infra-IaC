@@ -6,8 +6,13 @@ resource "azurerm_api_management" "apim" {
   publisher_email       = var.publisher-email
   sku_name              = var.apim-sku
   tags                  = var.tags
+
+  virtual_network_type  = "Internal"
+  virtual_network_configuration {
+    subnet_id           = var.apim-subnet
+  }
   
-  /**
+  
   hostname_configuration {
     proxy {
       host_name                     = "${var.domain-name}"
@@ -18,5 +23,5 @@ resource "azurerm_api_management" "apim" {
 
     }
   }
-  */
+  
 }
