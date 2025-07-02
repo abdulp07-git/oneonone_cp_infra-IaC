@@ -122,7 +122,7 @@ variable "api_operations" {
     name   = "healthCheck"
     method = "GET"
     url    = "/api/trial-and-demo/v1/health"
-    policy = "mock-reponse.xml"
+    policy = "backend.xml"
   },
   {
     name   = "catch-all"
