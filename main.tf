@@ -246,7 +246,7 @@ module "hub_apim" {
   source                = "./module-az-apim"
   name                  = "jc-${local.env}"
   location              = var.location
-  resourcegroup         = module.hub_rg
+  resourcegroup         = module.hub_rg.name
   domain-name           = "intodepth.in"
   cert_data             = filebase64("${path.cwd}/cert.pfx")
   cert_password         = module.cert_password.value
