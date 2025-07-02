@@ -8,7 +8,7 @@ resource "azurerm_api_management" "apim" {
   tags                  = var.tags
   hostname_configuration {
     proxy {
-      host_name                     = "*.${var.domain-name}"
+      host_name                     = "${var.domain-name}"
       certificate                   = var.cert_data
       certificate_password          = var.cert_password
       default_ssl_binding           = true

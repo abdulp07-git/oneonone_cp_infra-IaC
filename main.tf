@@ -266,7 +266,7 @@ module "hub_apim" {
   name                  = "jc-${local.env}"
   location              = var.location
   resourcegroup         = module.hub_rg.name
-  domain-name           = "intodepth.in"
+  domain-name           = "admin.intodepth.in"
   cert_data             = filebase64("${path.cwd}/cert.pfx")
   cert_password         = module.cert_password.value
   apim-subnet           = module.hub_subnet.subnet_out["apim-subnet"].id
