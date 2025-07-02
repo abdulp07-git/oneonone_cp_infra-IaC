@@ -284,7 +284,7 @@ module "hub-api" {
   revision              = "1"
   display-name          = "root-api"
   path                  = ""
-  protocols             = ["http", "https"]
+  protocols             = ["http"]
   depends_on            = [ module.hub_apim ]
 }
 
