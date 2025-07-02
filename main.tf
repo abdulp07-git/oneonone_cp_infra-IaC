@@ -315,6 +315,7 @@ module "hub_app_gw" {
     backendfqdns       = [trimprefix(module.hub_apim.gateway-url, "https://")]
     http_host_names    = ["*.intodepth.in"]
     probepath          = "/api/cms/v1/health"
+    probedomain        = "app.intodepth.in"
     priority           = 1
     cert_data          = filebase64("${path.cwd}/cert.pfx")
     cert_password      = module.cert_password.value

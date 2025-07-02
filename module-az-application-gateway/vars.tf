@@ -53,6 +53,11 @@ variable "probepath" {
   default = ""
 }
 
+variable "probedomain" {
+  type = string
+  default = ""
+}
+
 variable "backendfqdns" {
   type    = list(string)
   default = []

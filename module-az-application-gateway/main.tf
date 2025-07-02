@@ -67,7 +67,7 @@ resource "azurerm_application_gateway" "network" {
 
   probe {
     name              = local.be-health-probe
-    host              = var.http_host_names[0]
+    host              = var.probedomain
     interval          = 120
     timeout           = 120
     unhealthy_threshold  = 3
