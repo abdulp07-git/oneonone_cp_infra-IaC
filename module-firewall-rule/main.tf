@@ -201,8 +201,7 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
     source_addresses = var.source_subnet
 
     target_fqdns = [
-      "*.docker.io",
-       "*.docker.com"
+      "*"
     ]
 
     protocol {
