@@ -332,9 +332,9 @@ module "hub_app_gw" {
     apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
     appgw_publicip     = module.hub_appgw_public_ip.id
     backendfqdns       = [trimprefix(module.hub_apim.gateway-url, "https://")]
-    http_host_names    = ["*.intodepth.in"]
-    probepath          = "/api/cms/v1/health"
-    probedomain        = "app.intodepth.in"
+    http_host_names    = ["admin.intodepth.in"]
+    probepath          = "/api/trial-and-demo/v1/health"
+    probedomain        = "admin.intodepth.in"
     priority           = 1
     cert_data          = filebase64("${path.cwd}/cert.pfx")
     cert_password      = module.cert_password.value
