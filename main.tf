@@ -246,6 +246,14 @@ module "spoke_aks_acr_pull_role" {
     role               = "AcrPull"
 }
 
+
+module "spoke_aks_network_contributor" {
+    source             = "./module-az-role-assignment"
+    scope_id           = module.spoke_subnet.subnet_out["aks-subnet"].id
+    object_id          = module.spoke_aks.principal_id
+    role               = "Network Contributor"
+}
+
 module "vm_aks_admin_role" {
     source             = "./module-az-role-assignment"
     scope_id           = module.spoke_aks.aks_id
