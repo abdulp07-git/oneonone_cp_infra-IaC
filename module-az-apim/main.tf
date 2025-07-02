@@ -6,6 +6,8 @@ resource "azurerm_api_management" "apim" {
   publisher_email       = var.publisher-email
   sku_name              = var.apim-sku
   tags                  = var.tags
+  
+  /**
   hostname_configuration {
     proxy {
       host_name                     = "${var.domain-name}"
@@ -16,4 +18,5 @@ resource "azurerm_api_management" "apim" {
 
     }
   }
+  */
 }
