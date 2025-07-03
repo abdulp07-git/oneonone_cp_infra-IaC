@@ -81,7 +81,7 @@ module "dev_acr" {
 
 module "hub_apim" {
   source                = "../module-az-apim"
-  name                  = "jc-${local.env}-apim"
+  name                  = "jc-app-${local.env}-apim"
   location              = var.location
   resourcegroup         = module.hub_rg.name
   domain-name           = [
