@@ -161,6 +161,6 @@ module "hub_app_gw" {
     probepath          = "/api/trial-and-demo/v1/health"
     probedomain        = "app.mear.in"
     priority           = 1
-    cert_data          = filebase64("../certs/cert-app.pfx")
+    cert_data          = filebase64("../certs/cert-intodepth.pfx")
     cert_password      = module.cert_password.value
 }
