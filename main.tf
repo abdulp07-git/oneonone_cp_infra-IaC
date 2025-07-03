@@ -367,7 +367,7 @@ module "local_network_gwy" {
    location            = var.location
    resourcegroup       = module.hub_rg.name
    onprem-pip          = "103.107.143.235"
-   onprem-cidr         = ["192.168.1.0"]
+   onprem-cidr         = ["192.168.1.0/24"]
 }
 
 module "shared-key" {
