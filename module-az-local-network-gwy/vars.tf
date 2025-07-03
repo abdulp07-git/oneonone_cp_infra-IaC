@@ -15,7 +15,7 @@ variable "resourcegroup" {
 
 variable "onprem-cidr" {
   type = list(string)
-  default = ""
+  default = []
 }
 
 variable "onprem-pip" {
