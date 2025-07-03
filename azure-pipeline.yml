@@ -263,7 +263,7 @@ stages:
 #             - task: AzureCLI@2
 #               displayName: 'Select Workspace'
 #               inputs:
-#                 azureSubscription: terraform-service-connection
+#                 azureSubscription: terraform-jc-app
 #                 scriptType: 'bash'
 #                 scriptLocation: 'inlineScript'
 #                 inlineScript: |
@@ -287,7 +287,7 @@ stages:
 #                 provider: 'azurerm'
 #                 command: 'apply'
 #                 commandOptions: '$(env)-spoke.tfplan' 
-#                 environmentServiceNameAzureRM: 'terraform-service-connection'
+#                 environmentServiceNameAzureRM: 'terraform-jc-app'
 #                 workingDirectory: 'root-spoke'
 
 - stage: deploy_uat
