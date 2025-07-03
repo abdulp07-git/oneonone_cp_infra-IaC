@@ -64,8 +64,3 @@ variable "aks_svc_dns_ip" {
   type    = string
   default = ""
 }
-
-variable "aksdnszoneid" {
-  type    = string
-  default = ""
-}

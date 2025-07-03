@@ -7,12 +7,8 @@ resource "azurerm_kubernetes_cluster" "k8s" {
   sku_tier                            = var.sku
   private_dns_zone_id                 = "System"
   private_cluster_enabled             = true
-  #private_cluster_public_fqdn_enabled = false
+  private_cluster_public_fqdn_enabled = false
   
-  web_app_routing{
-    dns_zone_ids = [var.dnszone]
-  }
-
   default_node_pool {
     name                 = "defaultpool"
     orchestrator_version = var.aksversion 

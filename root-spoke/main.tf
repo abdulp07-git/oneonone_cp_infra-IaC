@@ -79,7 +79,6 @@ module "spoke_aks" {
     aks_svc_cidr       = var.spoke_cird_map[local.env]["aks_svc_cidr"]
     aks_svc_dns_ip     = var.spoke_cird_map[local.env]["aks_svc_dns_ip"]
     tags               = local.common_tags
-    dnszone            = module.spoke_aks_dns_zone.id
     depends_on         = [ module.spoke_route_table, module.spoke_firewall_rule ]
 }
 
@@ -109,10 +108,4 @@ module "spoke_postgres_db" {
     adminusername      = module.postgres_db_username.value
     adminpassword      = module.postgres_db_password.value
     tags               = local.common_tags
-}
-
-module "spoke_aks_dns_zone" {
-     source             = "../module-az-dns-zone"
-     name               = "${local.env}.internal.jc.com"
-     resourcegroup      = module.spoke_rg.name
 }
