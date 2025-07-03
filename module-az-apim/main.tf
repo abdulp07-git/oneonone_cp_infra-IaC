@@ -1,0 +1,29 @@
+resource "azurerm_api_management" "apim" {
+  name                  = "${var.name}"
+  location              = var.location
+  resource_group_name   = var.resourcegroup
+  publisher_name        = var.publisher-name
+  publisher_email       = var.publisher-email
+  sku_name              = var.apim-sku
+  tags                  = var.tags
+
+  virtual_network_type  = "Internal"
+  virtual_network_configuration {
+    subnet_id           = var.apim-subnet
+  }
+  
+
+  
+}
+
+resource "azurerm_api_management_custom_domain" "customhosts" {
+  api_management_id = azurerm_api_management.apim.id
+
+  gateway {
+      host_name                     = var.domain-name[0]
+      certificate                   = filebase64("${path.cwd}/../certs/${var.cert_data[0]}")
+      certificate_password          = var.cert_password[0]
+      default_ssl_binding           = false
+      negotiate_client_certificate  = false
+  }
+}
