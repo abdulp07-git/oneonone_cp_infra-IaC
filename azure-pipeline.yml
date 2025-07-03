@@ -33,7 +33,7 @@ stages:
     - task: AzureCLI@2
       displayName: 'Select Workspace'
       inputs:
-        azureSubscription: terraform-service-connection
+        azureSubscription: terraform-jc-app
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -47,7 +47,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-out $(env).tfplan -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-service-connection'
+        environmentServiceNameAzureRM: 'terraform-jc-app'
         workingDirectory: 'root-hub'
     - task: PublishBuildArtifacts@1
       enabled: true
@@ -90,7 +90,7 @@ stages:
             - task: AzureCLI@2
               displayName: 'Select Workspace'
               inputs:
-                azureSubscription: terraform-service-connection
+                azureSubscription: terraform-jc-app
                 scriptType: 'bash'
                 scriptLocation: 'inlineScript'
                 inlineScript: |
@@ -109,7 +109,7 @@ stages:
                 provider: 'azurerm'
                 command: 'apply'
                 commandOptions: '$(env).tfplan' 
-                environmentServiceNameAzureRM: 'terraform-service-connection'
+                environmentServiceNameAzureRM: 'terraform-jc-app'
                 workingDirectory: 'root-hub'
             - task: PublishBuildArtifacts@1
               enabled: true
@@ -148,7 +148,7 @@ stages:
     - task: AzureCLI@2
       displayName: 'Select Workspace'
       inputs:
-        azureSubscription: terraform-service-connection
+        azureSubscription: terraform-jc-app
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -167,7 +167,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-out $(env)-spoke.tfplan -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-service-connection'
+        environmentServiceNameAzureRM: 'terraform-jc-app'
         workingDirectory: 'root-spoke'
     - task: PublishBuildArtifacts@1
       enabled: true
@@ -201,7 +201,7 @@ stages:
     - task: AzureCLI@2
       displayName: 'Select Workspace'
       inputs:
-        azureSubscription: terraform-service-connection
+        azureSubscription: terraform-jc-app
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -220,7 +220,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-out $(env)-spoke.tfplan -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-service-connection'
+        environmentServiceNameAzureRM: 'terraform-jc-app'
         workingDirectory: 'root-spoke'
     - task: PublishBuildArtifacts@1
       enabled: true
@@ -324,7 +324,7 @@ stages:
             - task: AzureCLI@2
               displayName: 'Select Workspace'
               inputs:
-                azureSubscription: terraform-service-connection
+                azureSubscription: terraform-jc-app
                 scriptType: 'bash'
                 scriptLocation: 'inlineScript'
                 inlineScript: |
@@ -348,5 +348,5 @@ stages:
                 provider: 'azurerm'
                 command: 'apply'
                 commandOptions: '$(env)-spoke.tfplan' 
-                environmentServiceNameAzureRM: 'terraform-service-connection'
+                environmentServiceNameAzureRM: 'terraform-jc-app'
                 workingDirectory: 'root-spoke'
