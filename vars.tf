@@ -87,6 +87,12 @@ variable "hub_cird_map" {
           delegation = {}
           service_endpoints = []
         },
+        GatewaySubnet = {
+          cidr_block = "10.1.80.0/20"
+          is_nsg  = true
+          delegation = {}
+          service_endpoints = []
+        },
       }
     }
   }
