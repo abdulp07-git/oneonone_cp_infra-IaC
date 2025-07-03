@@ -45,13 +45,3 @@ module "aks_hub_dns_link" {
     vnetid             = local.hub_config.hubvnetid
     tags               = local.common_tags
 }
-
-module "aks_dns_link" {
-    source             = "../module-az-dns-zone-link"
-    name               = "jc-${local.env}-aks"
-    location           = var.location
-    resourcegroup      = module.spoke_rg.name
-    dnszonename        = module.spoke_aks_dns_zone.name
-    vnetid             = local.hub_config.hubvnetid
-    tags               = local.common_tags
-}

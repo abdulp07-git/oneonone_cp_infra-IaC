@@ -49,16 +49,10 @@ variable "sku" {
   default = ""
 }
 
-variable "dnszone" {
-  type    = string
-  default = ""
-}
-
 variable "aks_svc_cidr" {
   type    = list(string)
   default = []
 }
-
 
 variable "aks_svc_dns_ip" {
   type    = string
