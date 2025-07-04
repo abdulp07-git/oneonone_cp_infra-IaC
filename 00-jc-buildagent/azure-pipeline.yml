@@ -1,0 +1,120 @@
+trigger:
+- main
+
+variables:
+  - group: jc-infra-vars
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+- stage: packer_init
+  displayName: 'Build Image'
+  jobs:
+  - job: packer_init
+    displayName: 'Packer Build Image'
+    steps:
+    - checkout: self
+      persistCredentials: true
+    - script: |
+        packer init buildagent.pkr.hcl
+      displayName: 'Packer init'
+      workingDirectory: '00-jc-buildagent/packer'
+    - script: |
+        packer build -var "client_id=${CLIENT_ID}" \
+                     -var "client_secret=${CLIENT_SECRET}" \
+                     -var "subscription_id=${SUBSCRIPTION_ID}" \
+                     -var "tenant_id=${TENANT_ID}" \
+                     -var "rg=${RG}" \
+                     -var "imgname=${IMGNAME}" \
+                     -var "vm_size=${VM_SIZE}" buildagent.pkr.hcl
+      displayName: 'Build Image'
+      workingDirectory: '00-jc-buildagent/packer'
+      env: 
+        CLIENT_ID: $(terraform-app-id)
+        CLIENT_SECRET: $(terraform-app-secret)
+        SUBSCRIPTION_ID: $(dev-subscription-id)
+        TENANT_ID: $(tenant-id)
+        VM_SIZE: "Standard_B2s"
+        RG: "jc-buildagent-rg"
+        IMGNAME: 'jc-buildagent-image-$(Build.BuildNumber)'
+
+- stage: terraform_plan
+  displayName: 'Plan Buildagent'
+  jobs:
+  - job: tf_plan
+    displayName: 'TF Plan'
+    steps:
+    - checkout: self
+      persistCredentials: true
+    - task: TerraformInstaller@0
+      displayName: 'Install TF Source'
+      inputs:
+        terraformVersion: 'latest'
+    - task: TerraformTask@5
+      displayName: Init TF Source
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        backendServiceArm: 'terraform-service-connection'
+        backendAzureRmStorageAccountName: 'infrastorag12'
+        backendAzureRmContainerName: 'tfstate'
+        backendAzureRmKey: 'buildagent.tfstate'
+        workingDirectory: '00-jc-buildagent'
+    - task: TerraformTask@5
+      displayName: Create TF Plan
+      inputs:
+        provider: 'azurerm'
+        command: 'plan'
+        commandOptions: '-var "image=jc-buildagent-image-$(Build.BuildNumber)" -out buildagent-tfplan -parallelism=25'
+        environmentServiceNameAzureRM: 'terraform-service-connection'
+        workingDirectory: '00-jc-buildagent'
+      
+    - task: PublishBuildArtifacts@1
+      enabled: true
+      displayName: 'Publish TF Plan'
+      inputs:
+        PathtoPublish: '$(System.DefaultWorkingDirectory)/00-jc-buildagent/buildagent-tfplan'
+        ArtifactName: 'buildagent-tfplan'
+
+- stage: deploy_tf
+  dependsOn:
+    - terraform_plan
+  displayName: 'Deploy Buildagent'
+  jobs:
+  - deployment: tf_deploy
+    displayName: 'TF Deploy'
+    environment: 'jc-infra-deploy'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: self
+              persistCredentials: true
+            - task: TerraformInstaller@0
+              displayName: 'Install TF Source'
+              inputs:
+                terraformVersion: 'latest'
+            - task: TerraformTask@5
+              displayName: Init TF Source
+              inputs:
+                provider: 'azurerm'
+                command: 'init'
+                backendServiceArm: 'terraform-service-connection'
+                backendAzureRmStorageAccountName: 'infrastorag12'
+                backendAzureRmContainerName: 'tfstate'
+                backendAzureRmKey: 'buildagent.tfstate'
+                workingDirectory: '00-jc-buildagent'
+            - task: DownloadPipelineArtifact@2
+              displayName: 'Download TF Plan'
+              inputs:
+                artifactName: 'buildagent-tfplan'
+                path: '$(System.DefaultWorkingDirectory)00-jc-buildagent'
+            - task: TerraformTask@5
+              displayName: Run TF Apply
+              inputs:
+                provider: 'azurerm'
+                command: 'apply'
+                commandOptions: 'buildagent-tfplan' 
+                environmentServiceNameAzureRM: 'terraform-service-connection'
+                workingDirectory: '00-jc-buildagent'
