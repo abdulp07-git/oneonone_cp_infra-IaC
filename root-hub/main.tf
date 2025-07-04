@@ -85,7 +85,7 @@ module "hub_apim" {
   location              = var.location
   resourcegroup         = module.hub_rg.name
   domain-name           = [
-                            "admin.intodepth.in"
+                            "admin.intodepth.in", "uat.intodepth.in", "dev.intodepth.in"
                           ]
   cert_data             = [
                             "cert-intodepth.pfx"
@@ -157,7 +157,7 @@ module "hub_app_gw" {
     apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
     appgw_publicip     = module.hub_appgw_public_ip.id
     backendfqdns       = module.hub_apim.apim-pvt-ip
-    http_host_names    = ["app.mear.in"]
+    http_host_names    = ["app.mear.in", "admin.intodepth.in", "uat.intodepth.in"]
     probepath          = "/api/trial-and-demo/v1/health"
     probedomain        = "app.mear.in"
     priority           = 1
