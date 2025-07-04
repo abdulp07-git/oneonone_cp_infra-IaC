@@ -1,8 +1,7 @@
 trigger:
 - main
 
-pool:
-  vmImage: 'ubuntu-latest'
+pool: jc-builagent-pool
 
 stages:
 - stage: terraform_plan_hub
