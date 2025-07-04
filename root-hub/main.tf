@@ -72,7 +72,7 @@ module "hub_bastion_vm" {
 
 module "dev_acr" {
     source             = "../module-az-acr"
-    name               = "jcdevacr"
+    name               = "jcdevacr2025"
     location           = var.location
     resourcegroup      = module.hub_rg.name
     sku                = "Standard"
@@ -81,7 +81,7 @@ module "dev_acr" {
 
 module "qa_acr" {
     source             = "../module-az-acr"
-    name               = "jcqaacr"
+    name               = "jcqaacr2025"
     location           = var.location
     resourcegroup      = module.hub_rg.name
     sku                = "Standard"
