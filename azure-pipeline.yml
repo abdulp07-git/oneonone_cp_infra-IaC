@@ -1,7 +1,7 @@
 trigger:
 - main
 
-pool: jc-builagent-pool
+pool: jc-buildagent-pool
 
 stages:
 - stage: terraform_plan_hub
