@@ -50,7 +50,7 @@ variable "spoke_cird_map" {
       },
     },
 
-  uat = {
+  qa = {
       vnetcidr        = ["10.3.0.0/16"],
       aks_svc_cidr    = ["172.16.16.0/20"],
       aks_svc_dns_ip  =  "172.16.16.10",

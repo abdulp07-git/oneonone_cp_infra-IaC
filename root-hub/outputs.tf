@@ -7,7 +7,7 @@ locals {
       hubbastionvmid  = "${module.hub_bastion_vm.principal_id}"
       acr = {
               dev     = "${module.dev_acr.acr_id}"
-              uat     = "${module.dev_acr.acr_id}"
+              qa     = "${module.qa_acr.acr_id}"
       }
     }
   ]

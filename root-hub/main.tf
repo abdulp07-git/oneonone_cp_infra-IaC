@@ -72,7 +72,16 @@ module "hub_bastion_vm" {
 
 module "dev_acr" {
     source             = "../module-az-acr"
-    name               = "jcdev11"
+    name               = "jcdevacr"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    sku                = "Standard"
+    tags               = local.common_tags
+}
+
+module "qa_acr" {
+    source             = "../module-az-acr"
+    name               = "jcqaacr"
     location           = var.location
     resourcegroup      = module.hub_rg.name
     sku                = "Standard"
@@ -85,13 +94,13 @@ module "hub_apim" {
   location              = var.location
   resourcegroup         = module.hub_rg.name
   domain-name           = [
-                            "admin.intodepth.in", "uat.intodepth.in", "dev.intodepth.in"
+                            "admin.intodepth.in", "qa.intodepth.in", "dev.intodepth.in"
                           ]
   cert_data             = [
-                            "cert-intodepth.pfx"
+                            "cert-intodepth.pfx", "cert-intodepth.pfx", "cert-intodepth.pfx"
                           ]
   cert_password         = [
-                            module.cert_password.value
+                            module.cert_password.value, module.cert_password.value, module.cert_password.value
                           ]
   apim-subnet           = module.hub_subnet.subnet_out["apim-subnet"].id
   publisher-name        = "jc"
@@ -157,7 +166,7 @@ module "hub_app_gw" {
     apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
     appgw_publicip     = module.hub_appgw_public_ip.id
     backendfqdns       = module.hub_apim.apim-pvt-ip
-    http_host_names    = ["app.mear.in", "admin.intodepth.in", "uat.intodepth.in"]
+    http_host_names    = ["app.mear.in", "admin.intodepth.in", "qa.intodepth.in", "dev.intodepth.in"]
     probepath          = "/api/trial-and-demo/v1/health"
     probedomain        = "app.mear.in"
     priority           = 1

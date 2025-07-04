@@ -176,10 +176,10 @@ stages:
         ArtifactName: '$(env)-spoke.tfplan'
         PathtoPublish: '$(System.DefaultWorkingDirectory)/root-spoke/$(env)-spoke.tfplan'
 
-  - job: tf_plan_uat
-    displayName: 'TF Plan Uat'
+  - job: tf_plan_qa
+    displayName: 'TF Plan QA'
     variables:
-      env: 'uat'
+      env: 'qa'
     steps:
     - checkout: self
       persistCredentials: true
@@ -290,17 +290,17 @@ stages:
 #                 environmentServiceNameAzureRM: 'terraform-jc-app'
 #                 workingDirectory: 'root-spoke'
 
-- stage: deploy_uat
+- stage: deploy_qa
   dependsOn:
     - terraform_plan
-  displayName: 'Deploy Uat'
+  displayName: 'Deploy QA'
   jobs:
-  - deployment: tf_deploy_uat
-    displayName: 'TF Deploy Uat'
+  - deployment: tf_deploy_qa
+    displayName: 'TF Deploy qa'
     environment: 'jc-infra-deploy'
     timeoutInMinutes: 120
     variables:
-      env: 'uat'
+      env: 'qa'
     strategy:
       runOnce:
         deploy:

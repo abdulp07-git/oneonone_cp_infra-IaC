@@ -26,4 +26,20 @@ resource "azurerm_api_management_custom_domain" "customhosts" {
       default_ssl_binding           = false
       negotiate_client_certificate  = false
   }
+
+  gateway {
+      host_name                     = var.domain-name[1]
+      certificate                   = filebase64("${path.cwd}/../certs/${var.cert_data[1]}")
+      certificate_password          = var.cert_password[1]
+      default_ssl_binding           = false
+      negotiate_client_certificate  = false
+  }
+
+  gateway {
+      host_name                     = var.domain-name[2]
+      certificate                   = filebase64("${path.cwd}/../certs/${var.cert_data[2]}")
+      certificate_password          = var.cert_password[2]
+      default_ssl_binding           = false
+      negotiate_client_certificate  = false
+  }
 }
