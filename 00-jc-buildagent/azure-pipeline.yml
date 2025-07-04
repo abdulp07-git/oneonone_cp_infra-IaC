@@ -1,5 +1,4 @@
-trigger:
-- main
+trigger: none
 
 variables:
   - group: jc-infra-vars
@@ -56,9 +55,9 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'terraform-service-connection'
-        backendAzureRmStorageAccountName: 'infrastorag12'
-        backendAzureRmContainerName: 'tfstate'
+        backendServiceArm: 'terraform-jc-app'
+        backendAzureRmStorageAccountName: 'jcstatefiles1'
+        backendAzureRmContainerName: 'jctfstate'
         backendAzureRmKey: 'buildagent.tfstate'
         workingDirectory: '00-jc-buildagent'
     - task: TerraformTask@5
@@ -67,7 +66,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-var "image=jc-buildagent-image-$(Build.BuildNumber)" -out buildagent-tfplan -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-service-connection'
+        environmentServiceNameAzureRM: 'terraform-jc-app'
         workingDirectory: '00-jc-buildagent'
       
     - task: PublishBuildArtifacts@1
@@ -100,9 +99,9 @@ stages:
               inputs:
                 provider: 'azurerm'
                 command: 'init'
-                backendServiceArm: 'terraform-service-connection'
-                backendAzureRmStorageAccountName: 'infrastorag12'
-                backendAzureRmContainerName: 'tfstate'
+                backendServiceArm: 'terraform-jc-app'
+                backendAzureRmStorageAccountName: 'jcstatefiles1'
+                backendAzureRmContainerName: 'jctfstate'
                 backendAzureRmKey: 'buildagent.tfstate'
                 workingDirectory: '00-jc-buildagent'
             - task: DownloadPipelineArtifact@2
@@ -116,5 +115,5 @@ stages:
                 provider: 'azurerm'
                 command: 'apply'
                 commandOptions: 'buildagent-tfplan' 
-                environmentServiceNameAzureRM: 'terraform-service-connection'
+                environmentServiceNameAzureRM: 'terraform-jc-app'
                 workingDirectory: '00-jc-buildagent'
