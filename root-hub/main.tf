@@ -168,7 +168,7 @@ module "hub_app_gw" {
     backendfqdns       = module.hub_apim.apim-pvt-ip
     http_host_names    = ["admin.intodepth.in", "qa.intodepth.in", "dev.intodepth.in"]
     probepath          = "/api/trial-and-demo/v1/health"
-    probedomain        = "app.mear.in"
+    probedomain        = "qa.intodepth.in"
     priority           = 1
     cert_data          = filebase64("../certs/cert-intodepth.pfx")
     cert_password      = module.cert_password.value
