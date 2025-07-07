@@ -175,7 +175,7 @@ module "hub_app_gw" {
 }
 
 module "local_network_gwy" {
-   source              = "./module-az-local-network-gwy"
+   source              = "../module-az-local-network-gwy"
    name                = "jc-${local.env}-localnetgwy"
    location            = var.location
    resourcegroup       = module.hub_rg.name
@@ -184,7 +184,7 @@ module "local_network_gwy" {
 }
 
 module "vpn_gwy_pip" {
-    source             = "./module-az-public-ip"
+    source             = "../module-az-public-ip"
     name               = "jc-${local.env}-vpn-gwy-pip"
     location           = var.location
     resourcegroup      = module.spoke_rg.name
@@ -194,7 +194,7 @@ module "vpn_gwy_pip" {
 }
 
 module virtual_network_gwy {
-    source             = "./module-az-virtual-network-gwy"
+    source             = "../module-az-virtual-network-gwy"
     name               = "jc-${local.env}-vnetgwy"
     location           = var.location
     resourcegroup      = module.hub_rg.name
@@ -203,13 +203,13 @@ module virtual_network_gwy {
 }
 
 module "shared-key" {
-    source             = "./module-keyvault-data"
+    source             = "../module-keyvault-data"
     secret_name        = "shared-key"
     keyvault_id        = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
 }
 
 module "s2s" {
-source                 = "./module-az-s2s"
+source                 = "../module-az-s2s"
 name                   = "jc-${local.env}-s2s"
 location               = var.location
 resourcegroup          = module.hub_rg.name
