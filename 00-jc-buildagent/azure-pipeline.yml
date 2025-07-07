@@ -1,4 +1,5 @@
-trigger: none
+trigger:
+- main
 
 variables:
   - group: jc-infra-vars
@@ -30,9 +31,9 @@ stages:
       displayName: 'Build Image'
       workingDirectory: '00-jc-buildagent/packer'
       env: 
-        CLIENT_ID: $(terraform-jc-app-id)
-        CLIENT_SECRET: $(terraform-jc-app-secret)
-        SUBSCRIPTION_ID: $(trialsubscription-id)
+        CLIENT_ID: $(terraform-app-id)
+        CLIENT_SECRET: $(terraform-app-secret)
+        SUBSCRIPTION_ID: $(dev-subscription-id)
         TENANT_ID: $(tenant-id)
         VM_SIZE: "Standard_B2s"
         RG: "jc-buildagent-rg"
@@ -55,9 +56,9 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'terraform-jc-app'
-        backendAzureRmStorageAccountName: 'jcstatefiles1'
-        backendAzureRmContainerName: 'jctfstate'
+        backendServiceArm: 'terraform-service-connection'
+        backendAzureRmStorageAccountName: 'infrastorag12'
+        backendAzureRmContainerName: 'tfstate'
         backendAzureRmKey: 'buildagent.tfstate'
         workingDirectory: '00-jc-buildagent'
     - task: TerraformTask@5
@@ -66,7 +67,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-var "image=jc-buildagent-image-$(Build.BuildNumber)" -out buildagent-tfplan -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-jc-app'
+        environmentServiceNameAzureRM: 'terraform-service-connection'
         workingDirectory: '00-jc-buildagent'
       
     - task: PublishBuildArtifacts@1
@@ -99,21 +100,21 @@ stages:
               inputs:
                 provider: 'azurerm'
                 command: 'init'
-                backendServiceArm: 'terraform-jc-app'
-                backendAzureRmStorageAccountName: 'jcstatefiles1'
-                backendAzureRmContainerName: 'jctfstate'
+                backendServiceArm: 'terraform-service-connection'
+                backendAzureRmStorageAccountName: 'infrastorag12'
+                backendAzureRmContainerName: 'tfstate'
                 backendAzureRmKey: 'buildagent.tfstate'
                 workingDirectory: '00-jc-buildagent'
             - task: DownloadPipelineArtifact@2
               displayName: 'Download TF Plan'
               inputs:
                 artifactName: 'buildagent-tfplan'
-                path: '$(System.DefaultWorkingDirectory)/00-jc-buildagent'
+                path: '$(System.DefaultWorkingDirectory)00-jc-buildagent'
             - task: TerraformTask@5
               displayName: Run TF Apply
               inputs:
                 provider: 'azurerm'
                 command: 'apply'
                 commandOptions: 'buildagent-tfplan' 
-                environmentServiceNameAzureRM: 'terraform-jc-app'
+                environmentServiceNameAzureRM: 'terraform-service-connection'
                 workingDirectory: '00-jc-buildagent'
