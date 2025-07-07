@@ -173,3 +173,41 @@ module "hub_app_gw" {
     cert_data          = filebase64("../certs/cert-intodepth.pfx")
     cert_password      = module.cert_password.value
 }
+
+module "local_network_gwy" {
+   source              = "./module-az-local-network-gwy"
+   name                = "jc-${local.env}-localnetgwy"
+   location            = var.location
+   resourcegroup       = module.hub_rg.name
+   onprem-pip          = "103.107.143.235"
+   onprem-cidr         = ["192.168.1.0/24"]
+}
+
+module "vpn_gwy_pip" {
+    source             = "./module-az-public-ip"
+    name               = "jc-${local.env}-vpn-gwy-pip"
+    location           = var.location
+    resourcegroup      = module.spoke_rg.name
+    sku                = "Standard"
+    sku_tier           = "Regional"
+    tags               = local.common_tags
+}
+
+module virtual_network_gwy {
+    source             = "./module-az-virtual-network-gwy"
+    name               = "jc-${local.env}-vnetgwy"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    gwysubnet          = module.hub_subnet.subnet_out["GatewaySubnet"].id
+    vpn_gwy_pip        = module.vpn_gwy_pip.id
+}
+
+module "s2s" {
+source                 = "./module-az-s2s"
+name                   = "jc-${local.env}-s2s"
+location               = var.location
+resourcegroup          = module.hub_rg.name
+vpn-gwy                = module.virtual_network_gwy.id
+local-gwy              = module.local_network_gwy.id
+shared-key             = module.shared-key.value
+}
