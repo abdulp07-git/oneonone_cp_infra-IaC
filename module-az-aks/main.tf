@@ -23,7 +23,8 @@ resource "azurerm_kubernetes_cluster" "k8s" {
 
   network_profile {
     network_plugin = "azure"
-    outbound_type  = "userDefinedRouting"
+    #outbound_type  = "userDefinedRouting"
+    outbound_type  = "loadBalancer"
     service_cidrs  = var.aks_svc_cidr
     dns_service_ip = var.aks_svc_dns_ip
   }

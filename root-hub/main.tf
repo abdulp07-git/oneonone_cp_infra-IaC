@@ -202,6 +202,12 @@ module virtual_network_gwy {
     vpn_gwy_pip        = module.vpn_gwy_pip.id
 }
 
+module "shared-key" {
+    source             = "./module-keyvault-data"
+    secret_name        = "shared-key"
+    keyvault_id        = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
+}
+
 module "s2s" {
 source                 = "./module-az-s2s"
 name                   = "jc-${local.env}-s2s"

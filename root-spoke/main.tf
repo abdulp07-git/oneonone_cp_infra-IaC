@@ -54,6 +54,7 @@ module "spoke_firewall_rule" {
     source_subnet      = [var.spoke_cird_map[local.env]["subnet"]["aks-subnet"]["cidr_block"],]
 }
 
+/**
 module "spoke_route_table" {
     source             = "../module-az-route-table"
     name               = "jc-${local.env}-spoke-route-table"
@@ -64,6 +65,7 @@ module "spoke_route_table" {
     subnetid           = module.spoke_subnet.subnet_out["aks-subnet"].id
     tags               = local.common_tags
 }
+*/
 
 module "spoke_aks" {
     source             = "../module-az-aks"
