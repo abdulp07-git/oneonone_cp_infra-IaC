@@ -166,7 +166,7 @@ module "hub_app_gw" {
     apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
     appgw_publicip     = module.hub_appgw_public_ip.id
     backendfqdns       = module.hub_apim.apim-pvt-ip
-    http_host_names    = ["app.mear.in", "admin.intodepth.in", "qa.intodepth.in", "dev.intodepth.in"]
+    http_host_names    = ["admin.intodepth.in", "qa.intodepth.in", "dev.intodepth.in"]
     probepath          = "/api/trial-and-demo/v1/health"
     probedomain        = "app.mear.in"
     priority           = 1
