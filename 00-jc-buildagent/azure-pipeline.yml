@@ -109,7 +109,7 @@ stages:
               displayName: 'Download TF Plan'
               inputs:
                 artifactName: 'buildagent-tfplan'
-                path: '$(System.DefaultWorkingDirectory)00-jc-buildagent'
+                path: '$(System.DefaultWorkingDirectory)/00-jc-buildagent'
             - task: TerraformTask@5
               displayName: Run TF Apply
               inputs:
