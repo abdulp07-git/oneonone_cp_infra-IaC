@@ -81,7 +81,7 @@ module "spoke_aks" {
     aks_svc_cidr       = var.spoke_cird_map[local.env]["aks_svc_cidr"]
     aks_svc_dns_ip     = var.spoke_cird_map[local.env]["aks_svc_dns_ip"]
     tags               = local.common_tags
-    depends_on         = [ module.spoke_route_table, module.spoke_firewall_rule ]
+    #depends_on         = [ module.spoke_route_table, module.spoke_firewall_rule ]
 }
 
 module "postgres_db_username" {
