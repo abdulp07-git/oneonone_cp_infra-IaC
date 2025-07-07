@@ -187,7 +187,7 @@ module "vpn_gwy_pip" {
     source             = "../module-az-public-ip"
     name               = "jc-${local.env}-vpn-gwy-pip"
     location           = var.location
-    resourcegroup      = module.spoke_rg.name
+    resourcegroup      = module.hub_rg.name
     sku                = "Standard"
     sku_tier           = "Regional"
     tags               = local.common_tags
