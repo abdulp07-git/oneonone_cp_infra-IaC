@@ -10,9 +10,11 @@ resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
   instances           = var.instance_count
   admin_username      = "adminuser"
   admin_password      = "Enfin@1234#"
+  overprovision       = false
+  upgrade_mode        = "Manual"
+  single_placement_group          = false
+  platform_fault_domain_count     = 1
   disable_password_authentication = false
-  single_placement_group = false
-
 
   source_image_id = data.azurerm_image.image.id
 
