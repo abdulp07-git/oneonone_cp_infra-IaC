@@ -70,23 +70,15 @@ module "hub_bastion_vm" {
     tags               = local.common_tags
 }
 
-module "dev_acr" {
+module "app_acr" {
     source             = "../module-az-acr"
-    name               = "jcdevacr2025"
+    name               = "jcappacr2025"
     location           = var.location
     resourcegroup      = module.hub_rg.name
     sku                = "Standard"
     tags               = local.common_tags
 }
 
-module "qa_acr" {
-    source             = "../module-az-acr"
-    name               = "jcqaacr2025"
-    location           = var.location
-    resourcegroup      = module.hub_rg.name
-    sku                = "Standard"
-    tags               = local.common_tags
-}
 
 module "hub_apim" {
   source                = "../module-az-apim"
