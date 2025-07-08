@@ -6,8 +6,8 @@ locals {
       hubvnetid       = "${module.hub_vnet.id}"
       hubbastionvmid  = "${module.hub_bastion_vm.principal_id}"
       acr = {
-              dev     = "${module.dev_acr.acr_id}"
-              qa     = "${module.qa_acr.acr_id}"
+              dev     = "${module.app_acr.acr_id}"
+              qa      = "${module.app_acr.acr_id}"
       }
     }
   ]
