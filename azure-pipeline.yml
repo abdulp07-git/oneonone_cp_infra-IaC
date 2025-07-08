@@ -228,66 +228,66 @@ stages:
         ArtifactName: '$(env)-spoke.tfplan'
         PathtoPublish: '$(System.DefaultWorkingDirectory)/root-spoke/$(env)-spoke.tfplan'
 
-# - stage: deploy_dev
-#   dependsOn:
-#     - terraform_plan
-#   displayName: 'Deploy Dev'
-#   jobs:
-#   - deployment: tf_deploy_dev
-#     displayName: 'TF Deploy Dev'
-#     environment: 'jc-infra-deploy'
-#     timeoutInMinutes: 120
-#     variables:
-#       env: 'dev'
-#     strategy:
-#       runOnce:
-#         deploy:
-#           steps:
-#             - checkout: self
-#               persistCredentials: true
-#             - task: TerraformInstaller@0
-#               displayName: 'Install TF Source'
-#               inputs:
-#                 terraformVersion: 'latest'
-#             - task: TerraformTask@5
-#               displayName: Init TF Source
-#               inputs:
-#                 provider: 'azurerm'
-#                 command: 'init'
-#                 backendServiceArm: 'terraform-jc-app'
-#                 backendAzureRmStorageAccountName: 'jcstatefiles1'
-#                 backendAzureRmContainerName: 'jctfstate'
-#                 backendAzureRmKey: 'spoke_terraform.tfstate'
-#                 workingDirectory: 'root-spoke'
-#             - task: AzureCLI@2
-#               displayName: 'Select Workspace'
-#               inputs:
-#                 azureSubscription: terraform-jc-app
-#                 scriptType: 'bash'
-#                 scriptLocation: 'inlineScript'
-#                 inlineScript: |
-#                   if $(terraform workspace list | grep -q "${ENV}") ; then terraform workspace select ${ENV}; else terraform workspace new ${ENV}; fi
-#                 workingDirectory: 'root-spoke'
-#               env: 
-#                 ENV: $(env)
-#             - task: DownloadPipelineArtifact@2
-#               displayName: 'Download TF Plan'
-#               inputs:
-#                 artifactName: '$(env)-spoke.tfplan'
-#                 path: '$(System.DefaultWorkingDirectory)/root-spoke'
-#             - task: DownloadPipelineArtifact@2
-#               displayName: 'Download Hub Vars'
-#               inputs:
-#                 artifactName: 'default-hub-configs.json'
-#                 path: '$(System.DefaultWorkingDirectory)/root-spoke'
-#             - task: TerraformTask@5
-#               displayName: Run TF Apply
-#               inputs:
-#                 provider: 'azurerm'
-#                 command: 'apply'
-#                 commandOptions: '$(env)-spoke.tfplan' 
-#                 environmentServiceNameAzureRM: 'terraform-jc-app'
-#                 workingDirectory: 'root-spoke'
+- stage: deploy_dev
+  dependsOn:
+     - terraform_plan
+  displayName: 'Deploy Dev'
+  jobs:
+   - deployment: tf_deploy_dev
+     displayName: 'TF Deploy Dev'
+     environment: 'jc-infra-deploy'
+     timeoutInMinutes: 120
+     variables:
+       env: 'dev'
+     strategy:
+       runOnce:
+         deploy:
+           steps:
+             - checkout: self
+               persistCredentials: true
+             - task: TerraformInstaller@0
+               displayName: 'Install TF Source'
+               inputs:
+                 terraformVersion: 'latest'
+             - task: TerraformTask@5
+               displayName: Init TF Source
+               inputs:
+                 provider: 'azurerm'
+                 command: 'init'
+                 backendServiceArm: 'terraform-jc-app'
+                 backendAzureRmStorageAccountName: 'jcstatefiles1'
+                 backendAzureRmContainerName: 'jctfstate'
+                 backendAzureRmKey: 'spoke_terraform.tfstate'
+                 workingDirectory: 'root-spoke'
+             - task: AzureCLI@2
+               displayName: 'Select Workspace'
+               inputs:
+                 azureSubscription: terraform-jc-app
+                 scriptType: 'bash'
+                 scriptLocation: 'inlineScript'
+                 inlineScript: |
+                   if $(terraform workspace list | grep -q "${ENV}") ; then terraform workspace select ${ENV}; else terraform workspace new ${ENV}; fi
+                 workingDirectory: 'root-spoke'
+               env: 
+                 ENV: $(env)
+             - task: DownloadPipelineArtifact@2
+               displayName: 'Download TF Plan'
+               inputs:
+                 artifactName: '$(env)-spoke.tfplan'
+                 path: '$(System.DefaultWorkingDirectory)/root-spoke'
+             - task: DownloadPipelineArtifact@2
+               displayName: 'Download Hub Vars'
+               inputs:
+                 artifactName: 'default-hub-configs.json'
+                 path: '$(System.DefaultWorkingDirectory)/root-spoke'
+             - task: TerraformTask@5
+               displayName: Run TF Apply
+               inputs:
+                 provider: 'azurerm'
+                 command: 'apply'
+                 commandOptions: '$(env)-spoke.tfplan' 
+                 environmentServiceNameAzureRM: 'terraform-jc-app'
+                 workingDirectory: 'root-spoke'
 
 - stage: deploy_qa
   dependsOn:

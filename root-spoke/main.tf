@@ -24,6 +24,8 @@ module "spoke_subnet" {
     tags               = local.common_tags
 }
 
+/**
+
 module "spoke_fw_public_ip" {
     source             = "../module-az-public-ip"
     name               = "jc-${local.env}-spoke-fw-public-ip"
@@ -54,7 +56,7 @@ module "spoke_firewall_rule" {
     source_subnet      = [var.spoke_cird_map[local.env]["subnet"]["aks-subnet"]["cidr_block"],]
 }
 
-/**
+
 module "spoke_route_table" {
     source             = "../module-az-route-table"
     name               = "jc-${local.env}-spoke-route-table"
