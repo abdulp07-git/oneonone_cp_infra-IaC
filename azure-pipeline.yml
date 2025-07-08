@@ -1,7 +1,8 @@
 trigger:
 - main
 
-pool: jc-buildagent-pool
+#pool: jc-buildagent-pool
+pool: "ubuntu-latest"
 
 stages:
 - stage: terraform_plan_hub
