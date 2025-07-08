@@ -8,7 +8,7 @@ module "buildagent_vnet" {
 }
 
 module "buildagent_subnet" {
-    name               = "jc-buildagent-vmss-subnet"
+    name               = "jc-buildagent"
     source             = "./module-az-subnet"
     location           = var.location
     resourcegroup      = var.rg

@@ -71,6 +71,11 @@ build {
       "install-az-cli.sh",
       "install-kubectl.sh",
       "install-helm.sh",
+      "install-terraform.sh",
+      "install-gitleaks.sh",
+      "install-checkov.sh",
+      "install-trivy.sh",
+      "install-docker.sh",
       "cleanup.sh"
     ]
   }
