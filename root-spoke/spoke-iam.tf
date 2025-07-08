@@ -6,13 +6,6 @@ module "spoke_aks_acr_pull_role" {
     role               = "AcrPull"
 }
 
-module "vmss_push_role" {
-    source             = "../module-az-role-assignment"
-    scope_id           = local.hub_config.acr["${local.env}"]
-    object_id          = "23db16da-5215-4a93-9efb-63d681c72520" //VMSS identity ID
-    role               = "AcrPush"
-}
-
 module "vm_aks_admin_role" {
     source             = "../module-az-role-assignment"
     scope_id           = module.spoke_aks.aks_id
