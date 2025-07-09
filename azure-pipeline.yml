@@ -1,9 +1,9 @@
 trigger:
 - main
 
-#pool: jc-buildagent-pool
-pool:
-  vmImage: 'jc-buildagent-pool'
+pool: jc-buildagent-pool
+#pool:
+  #vmImage: 'jc-buildagent-pool'
 
 stages:
 - stage: terraform_plan_hub
