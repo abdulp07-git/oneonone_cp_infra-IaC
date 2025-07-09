@@ -86,10 +86,10 @@ module "hub_apim" {
   location              = var.location
   resourcegroup         = module.hub_rg.name
   domain-name           = [
-                            "admin.intodepth.in", "qa.intodepth.in", "dev.intodepth.in"
+                            "admin.enftbazudev.jaspercolin.com", "dev.enftbazudev.jaspercolin.com", "qa.enftbazudev.jaspercolin.com"
                           ]
   cert_data             = [
-                            "cert-intodepth.pfx", "cert-intodepth.pfx", "cert-intodepth.pfx"
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", "STAR-enftbazudev-jaspercolin-com-jul2025.pfx"
                           ]
   cert_password         = [
                             module.cert_password.value, module.cert_password.value, module.cert_password.value
@@ -158,11 +158,11 @@ module "hub_app_gw" {
     apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
     appgw_publicip     = module.hub_appgw_public_ip.id
     backendfqdns       = module.hub_apim.apim-pvt-ip
-    http_host_names    = ["admin.intodepth.in", "qa.intodepth.in", "dev.intodepth.in"]
+    http_host_names    = ["admin.enftbazudev.jaspercolin.com", "dev.enftbazudev.jaspercolin.com", "qa.enftbazudev.jaspercolin.com"]
     probepath          = "/api/trial-and-demo/v1/health"
-    probedomain        = "qa.intodepth.in"
+    probedomain        = "dev.enftbazudev.jaspercolin.com"
     priority           = 1
-    cert_data          = filebase64("../certs/cert-intodepth.pfx")
+    cert_data          = filebase64("../certs/STAR-enftbazudev-jaspercolin-com-jul2025.pfx")
     cert_password      = module.cert_password.value
 }
 
@@ -171,8 +171,8 @@ module "local_network_gwy" {
    name                = "jc-${local.env}-localnetgwy"
    location            = var.location
    resourcegroup       = module.hub_rg.name
-   onprem-pip          = "103.107.143.235"
-   onprem-cidr         = ["192.168.1.0/24"]
+   onprem-pip          = "103.107.143.234"
+   onprem-cidr         = ["10.81.0.0/16", "172.15.15.0/24", "192.168.40.0/24", "192.168.43.0/24"]
 }
 
 module "vpn_gwy_pip" {
