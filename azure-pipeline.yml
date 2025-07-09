@@ -360,7 +360,7 @@ stages:
                 workingDirectory: 'root-spoke'
             - script: |
                  az login --identity
-                 az aks get-credentials --resource-group jc-dev-spoke-rg --name jc-dev-spoke-aks --overwrite-existing --admin
+                 az aks get-credentials --resource-group jc-qa-spoke-rg --name jc-qa-spoke-aks --overwrite-existing --admin
               displayName: 'AKS Login'
             - script: |
                 kubectl apply -f $(System.DefaultWorkingDirectory)/ingress-controller/controller-v1.12.3-ingress.yaml
