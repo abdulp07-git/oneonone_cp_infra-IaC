@@ -43,8 +43,8 @@ module "vmss_spoke_peering" {
     vnetname                     = "jc-buildagent-vmss-vnet"
     remotevnetid                 = module.spoke_vnet.id
     allow_virtual_network_access = true
-    allow_forwarded_traffic      = true
-    allow_gateway_transit        = true
+    allow_forwarded_traffic      = false
+    allow_gateway_transit        = false
     use_remote_gateways          = false
 }
 
@@ -71,3 +71,14 @@ module "aks_hub_dns_link" {
     vnetid             = local.hub_config.hubvnetid
     tags               = local.common_tags
 }
+
+module "vmss_aks_dns_link" {
+    source             = "../module-az-dns-zone-link"
+    name               = "jc-${local.env}-vmss-aks"
+    location           = var.location
+    resourcegroup      = module.spoke_aks.noderg
+    dnszonename        = module.spoke_aks.dnszonename
+    vnetid             = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-buildagent-rg/providers/Microsoft.Network/virtualNetworks/jc-buildagent-vmss-vnet"
+    tags               = local.common_tags
+}
+
