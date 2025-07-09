@@ -293,7 +293,7 @@ stages:
 
 - stage: deploy_qa
   dependsOn:
-    - terraform_plan
+    - deploy_dev
   displayName: 'Deploy QA'
   jobs:
   - deployment: tf_deploy_qa
