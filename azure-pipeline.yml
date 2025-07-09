@@ -3,7 +3,7 @@ trigger:
 
 #pool: jc-buildagent-pool
 pool:
-  vmImage: 'ubuntu-latest'
+  vmImage: 'jc-buildagent-pool'
 
 stages:
 - stage: terraform_plan_hub
@@ -290,6 +290,13 @@ stages:
                  commandOptions: '$(env)-spoke.tfplan' 
                  environmentServiceNameAzureRM: 'terraform-jc-app'
                  workingDirectory: 'root-spoke'
+             - script: |
+                 az login --identity
+                 az aks get-credentials --resource-group jc-dev-spoke-rg --name jc-dev-spoke-aks --overwrite-existing --admin
+               displayName: 'AKS Login'
+             - script: |
+                kubectl apply -f $(System.DefaultWorkingDirectory)/ingress-controller/controller-v1.12.3-ingress.yaml
+               displayName: 'Deploy Ingress'
 
 - stage: deploy_qa
   dependsOn:
@@ -351,3 +358,10 @@ stages:
                 commandOptions: '$(env)-spoke.tfplan' 
                 environmentServiceNameAzureRM: 'terraform-jc-app'
                 workingDirectory: 'root-spoke'
+            - script: |
+                 az login --identity
+                 az aks get-credentials --resource-group jc-dev-spoke-rg --name jc-dev-spoke-aks --overwrite-existing --admin
+              displayName: 'AKS Login'
+            - script: |
+                kubectl apply -f $(System.DefaultWorkingDirectory)/ingress-controller/controller-v1.12.3-ingress.yaml
+              displayName: 'Deploy Ingress'
