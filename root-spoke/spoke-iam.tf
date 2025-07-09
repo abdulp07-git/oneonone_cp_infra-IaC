@@ -26,3 +26,10 @@ module "serviceconnecton_aks_admin_role" {
     object_id          = data.azuread_client_config.current.object_id
     role               = "Azure Kubernetes Service Cluster Admin Role"
 }
+
+module "vmss_aks_admin_role" {
+    source             = "../module-az-role-assignment"
+    scope_id           = module.spoke_aks.aks_id
+    object_id          = "f2c4c718-b358-403a-ab18-937d91a6843f" //VMSS identity ID
+    role               = "Azure Kubernetes Service Cluster Admin Role"
+}
