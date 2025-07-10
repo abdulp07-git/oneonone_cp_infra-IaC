@@ -108,7 +108,7 @@ module "spoke_postgres_db" {
     subnetid           = module.spoke_subnet.subnet_out["db-subnet"].id
     vnetid             = module.spoke_vnet.id
     storagesize        = "32768"
-    zone               = ""
+    zone               = "2"
     adminusername      = module.postgres_db_username.value
     adminpassword      = module.postgres_db_password.value
     tags               = local.common_tags
