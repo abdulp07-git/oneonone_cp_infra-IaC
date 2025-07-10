@@ -86,13 +86,37 @@ module "hub_apim" {
   location              = var.location
   resourcegroup         = module.hub_rg.name
   domain-name           = [
-                            "admin.enftbazudev.jaspercolin.com", "dev.enftbazudev.jaspercolin.com", "qa.enftbazudev.jaspercolin.com"
+                            "api-client-dev.enftbazudev.jaspercolin.com", 
+                            "api-admin-dev.enftbazudev.jaspercolin.com", 
+                            "*-dev.enftbazudev.jaspercolin.com", 
+                            "admin-dev.enftbazudev.jaspercolin.com", 
+                            "api-client-qa.enftbazudev.jaspercolin.com", 
+                            "api-admin-qa.enftbazudev.jaspercolin.com", 
+                            "*-qa.enftbazudev.jaspercolin.com", 
+                            "admin-qa.enftbazudev.jaspercolin.com",
+                            "dev.enftbazudev.jaspercolin.com"
                           ]
   cert_data             = [
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", "STAR-enftbazudev-jaspercolin-com-jul2025.pfx"
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx",
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx",
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx",
+                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx"
                           ]
   cert_password         = [
-                            module.cert_password.value, module.cert_password.value, module.cert_password.value
+                            module.cert_password.value, 
+                            module.cert_password.value, 
+                            module.cert_password.value,
+                            module.cert_password.value, 
+                            module.cert_password.value, 
+                            module.cert_password.value,
+                            module.cert_password.value, 
+                            module.cert_password.value,
+                            module.cert_password.value
                           ]
   apim-subnet           = module.hub_subnet.subnet_out["apim-subnet"].id
   publisher-name        = "jc"
@@ -158,7 +182,17 @@ module "hub_app_gw" {
     apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
     appgw_publicip     = module.hub_appgw_public_ip.id
     backendfqdns       = module.hub_apim.apim-pvt-ip
-    http_host_names    = ["admin.enftbazudev.jaspercolin.com", "dev.enftbazudev.jaspercolin.com", "qa.enftbazudev.jaspercolin.com"]
+    http_host_names    = [
+                            "api-client-dev.enftbazudev.jaspercolin.com", 
+                            "api-admin-dev.enftbazudev.jaspercolin.com", 
+                            "*-dev.enftbazudev.jaspercolin.com", 
+                            "admin-dev.enftbazudev.jaspercolin.com", 
+                            "api-client-qa.enftbazudev.jaspercolin.com", 
+                            "api-admin-qa.enftbazudev.jaspercolin.com", 
+                            "*-qa.enftbazudev.jaspercolin.com", 
+                            "admin-qa.enftbazudev.jaspercolin.com",
+                            "dev.enftbazudev.jaspercolin.com"
+                         ]
     probepath          = "/api/trial-and-demo/v1/health"
     probedomain        = "dev.enftbazudev.jaspercolin.com"
     priority           = 1
