@@ -168,9 +168,6 @@ module "hub_app_gw" {
                             "api-client-dev.enftbazudev.jaspercolin.com", 
                             "api-admin-dev.enftbazudev.jaspercolin.com", 
                             "admin-dev.enftbazudev.jaspercolin.com", 
-                            "api-client-qa.enftbazudev.jaspercolin.com", 
-                            "api-admin-qa.enftbazudev.jaspercolin.com",  
-                            "admin-qa.enftbazudev.jaspercolin.com",
                             "dev.enftbazudev.jaspercolin.com"
                          ]
     probepath          = "/api/trial-and-demo/v1/health"
