@@ -27,10 +27,10 @@ locals {
 
 variable "vmss_cird_map" {
   default = {
-      vnetcidr        = ["192.168.1.0/24"],
+      vnetcidr        = ["10.20.0.0/16"],
       subnet = {
         vmss-subnet = {
-          cidr_block        = "192.168.1.0/26"
+          cidr_block        = "10.20.0.0/20"
           is_nsg            = true
           delegation        = {}
           service_endpoints = []

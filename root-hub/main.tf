@@ -88,11 +88,9 @@ module "hub_apim" {
   domain-name           = [
                             "api-client-dev.enftbazudev.jaspercolin.com", 
                             "api-admin-dev.enftbazudev.jaspercolin.com", 
-                            "*-dev.enftbazudev.jaspercolin.com", 
                             "admin-dev.enftbazudev.jaspercolin.com", 
                             "api-client-qa.enftbazudev.jaspercolin.com", 
-                            "api-admin-qa.enftbazudev.jaspercolin.com", 
-                            "*-qa.enftbazudev.jaspercolin.com", 
+                            "api-admin-qa.enftbazudev.jaspercolin.com",  
                             "admin-qa.enftbazudev.jaspercolin.com",
                             "dev.enftbazudev.jaspercolin.com"
                           ]
@@ -104,8 +102,6 @@ module "hub_apim" {
                             "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
                             "STAR-enftbazudev-jaspercolin-com-jul2025.pfx",
                             "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx",
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx"
                           ]
   cert_password         = [
                             module.cert_password.value, 
@@ -185,11 +181,9 @@ module "hub_app_gw" {
     http_host_names    = [
                             "api-client-dev.enftbazudev.jaspercolin.com", 
                             "api-admin-dev.enftbazudev.jaspercolin.com", 
-                            "*-dev.enftbazudev.jaspercolin.com", 
                             "admin-dev.enftbazudev.jaspercolin.com", 
                             "api-client-qa.enftbazudev.jaspercolin.com", 
-                            "api-admin-qa.enftbazudev.jaspercolin.com", 
-                            "*-qa.enftbazudev.jaspercolin.com", 
+                            "api-admin-qa.enftbazudev.jaspercolin.com",  
                             "admin-qa.enftbazudev.jaspercolin.com",
                             "dev.enftbazudev.jaspercolin.com"
                          ]
