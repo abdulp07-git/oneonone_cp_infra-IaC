@@ -175,6 +175,8 @@ module "hub_app_gw" {
     priority           = 1
     cert_data          = filebase64("../certs/STAR-enftbazudev-jaspercolin-com-jul2025.pfx")
     cert_password      = module.cert_password.value
+    zones              = [1, 2, 3]
+
 }
 
 module "local_network_gwy" {

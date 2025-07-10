@@ -3,6 +3,7 @@ resource "azurerm_application_gateway" "network" {
   name                = "${var.name}-app-gateway"
   resource_group_name = var.resourcegroup
   location            = var.location
+  zones               = var.zones
 
   sku {
     name     = var.sku_tier
@@ -45,6 +46,11 @@ resource "azurerm_application_gateway" "network" {
     name     = "${var.name}-cert"
     data     = var.cert_data
     password = var.cert_password
+  }
+
+  ssl_policy {
+    policy_name      = "AppGwSslPolicy20220101"
+    policy_type      = "Predefined"        
   }
 
   http_listener {

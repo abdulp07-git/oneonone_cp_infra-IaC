@@ -8,6 +8,10 @@ variable "location" {
   default = ""
 }
 
+variable "zones" {
+  default = []
+}
+
 variable "resourcegroup" {
   type    = string
   default = ""
