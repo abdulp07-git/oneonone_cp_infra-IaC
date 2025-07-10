@@ -78,7 +78,7 @@ module "vmss_aks_dns_link" {
     location           = var.location
     resourcegroup      = module.spoke_aks.noderg
     dnszonename        = module.spoke_aks.dnszonename
-    vnetid             = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-buildagent-rg/providers/Microsoft.Network/virtualNetworks/jc-buildagent-vmss-vnet"
+    vnetid             = "/subscriptions/fadc0c41-ad76-4df0-8560-a4e844567514/resourceGroups/jc-buildagent-rg/providers/Microsoft.Network/virtualNetworks/jc-buildagent-vmss-vnet"
     tags               = local.common_tags
 }
 

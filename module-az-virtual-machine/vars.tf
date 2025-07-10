@@ -39,3 +39,6 @@ variable "vm-username" {
   default = ""
 }
 
+variable "imageid" {
+  type = string
+}

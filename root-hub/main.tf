@@ -55,6 +55,7 @@ module "hub_bastion_vm" {
     vm-username        = "adminuser"
     vm_subnetid        = module.hub_subnet.subnet_out["vm-subnet"].id
     tags               = local.common_tags
+    imageid            = "/subscriptions/fadc0c41-ad76-4df0-8560-a4e844567514/resourceGroups/jc-infra-common-rg/providers/Microsoft.Compute/images/jc-common-vm-image-20250710.5"
 }
 
 module "app_acr" {
