@@ -38,3 +38,7 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "image_rg" {
+  type = string
+}

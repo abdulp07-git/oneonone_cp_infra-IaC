@@ -27,4 +27,5 @@ module "buildagent_vmss" {
     subnetid           = module.buildagent_subnet.subnet_out["vmss-subnet"].id
     imagename          = var.image
     tags               = local.common_tags
+    image_rg           = "jc-infra-common-rg"
 }

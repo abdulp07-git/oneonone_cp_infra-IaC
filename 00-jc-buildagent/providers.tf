@@ -6,10 +6,7 @@ terraform {
     }
   }
     backend "azurerm" {
-      resource_group_name  = "infrastructure"
-      storage_account_name = "infrastorag12"
-      container_name       = "tfstate"
-      key                  = "buildagent.tfstate"
+      
   }
 }
 

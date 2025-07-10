@@ -1,7 +1,13 @@
 data "azurerm_image" "image" {
   name                = var.imagename
-  resource_group_name = var.resourcegroup
+  resource_group_name = var.image_rg
 }
+
+resource "tls_private_key" "rsa-key" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
 resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
   name                = var.name
   resource_group_name = var.resourcegroup
@@ -9,7 +15,6 @@ resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
   sku                 = var.sku
   instances           = var.instance_count
   admin_username      = "adminuser"
-  admin_password      = "Enfin@1234#"
   overprovision       = false
   upgrade_mode        = "Manual"
   single_placement_group          = false
@@ -17,6 +22,11 @@ resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
   disable_password_authentication = false
 
   source_image_id = data.azurerm_image.image.id
+
+  admin_ssh_key {
+    username   = "adminuser"
+    public_key = tls_private_key.rsa-key.public_key_pem
+  }
 
  identity {
     type    = "SystemAssigned"
