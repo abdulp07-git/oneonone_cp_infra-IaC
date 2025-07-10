@@ -1,7 +1,7 @@
 trigger:
 - main
 
-pool: jc-buildagent-pool
+pool: jc-agentpool
 #pool:
   #vmImage: 'jc-buildagent-pool'
 

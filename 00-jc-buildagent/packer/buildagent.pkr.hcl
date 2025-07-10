@@ -52,7 +52,7 @@ source "azure-arm" "buildagent" {
   image_offer                       = "0001-com-ubuntu-server-jammy"
   image_publisher                   = "canonical"
   image_sku                         = "22_04-lts"
-  location                          = "southindia"
+  location                          = "centralindia"
   managed_image_name                = var.imgname
   managed_image_resource_group_name = var.rg
   os_type                           = "Linux"
