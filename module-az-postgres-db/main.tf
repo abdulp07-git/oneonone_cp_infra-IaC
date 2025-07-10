@@ -7,7 +7,7 @@ resource "azurerm_postgresql_flexible_server" "postgresql" {
   private_dns_zone_id    = azurerm_private_dns_zone.postgres-pvt-dns.id
   administrator_login    = var.adminusername
   administrator_password = var.adminpassword
-  #zone                   = var.zone
+  zone                   = var.zone
   backup_retention_days  = "7"
   public_network_access_enabled = false
 
