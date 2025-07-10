@@ -100,7 +100,7 @@ module "postgres_db_password" {
 
 module "spoke_postgres_db" {
     source             = "../module-az-postgres-db"
-    name               = "jc-${local.env}"
+    name               = "jc-${local.env}-app"
     location           = var.location
     resourcegroup      = module.spoke_rg.name
     dbversion          = "14"
