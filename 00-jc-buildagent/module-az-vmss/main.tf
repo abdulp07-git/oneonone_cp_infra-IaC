@@ -25,7 +25,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
 
   admin_ssh_key {
     username   = "adminuser"
-    public_key = tls_private_key.rsa-key.public_key_pem
+    public_key = tls_private_key.rsa-key.public_key_openssh
   }
 
  identity {
