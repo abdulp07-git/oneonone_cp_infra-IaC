@@ -45,18 +45,6 @@ module "hub_bastion_host" {
     tags               = local.common_tags
 }
 
-module "vm-username" {
-    source      = "../module-keyvault-data"
-    secret_name = "vm-username"
-    keyvault_id = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
-}
-
-module "vm-password" {
-    source      = "../module-keyvault-data"
-    secret_name = "vm-password"
-    keyvault_id = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
-}
-
 module "hub_bastion_vm" {
     source             = "../module-az-virtual-machine"
     name               = "jc-${local.env}-bastion-vm"
@@ -64,8 +52,7 @@ module "hub_bastion_vm" {
     resourcegroup      = module.hub_rg.name
     vm_size            = "Standard_F2"
     disk_type          = "Standard_LRS"
-    vm-username        = module.vm-username.value
-    vm-password        = module.vm-password.value
+    vm-username        = "adminuser"
     vm_subnetid        = module.hub_subnet.subnet_out["vm-subnet"].id
     tags               = local.common_tags
 }
@@ -165,7 +152,7 @@ module "hub_appgw_public_ip" {
 module "cert_password" {
     source      = "../module-keyvault-data"
     secret_name = "ssl-password"
-    keyvault_id = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
+    keyvault_id = "/subscriptions/fadc0c41-ad76-4df0-8560-a4e844567514/resourceGroups/jc-infra-common-rg/providers/Microsoft.KeyVault/vaults/jc-infra-secrets-kv"
 }
 
 module "hub_app_gw" {
@@ -225,7 +212,7 @@ module virtual_network_gwy {
 module "shared-key" {
     source             = "../module-keyvault-data"
     secret_name        = "shared-key"
-    keyvault_id        = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
+    keyvault_id        = "/subscriptions/fadc0c41-ad76-4df0-8560-a4e844567514/resourceGroups/jc-infra-common-rg/providers/Microsoft.KeyVault/vaults/jc-infra-secrets-kv"
 }
 
 module "s2s" {

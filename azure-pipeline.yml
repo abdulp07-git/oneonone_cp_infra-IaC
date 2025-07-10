@@ -26,15 +26,15 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'terraform-jc-app'
-        backendAzureRmStorageAccountName: 'jcstatefiles1'
-        backendAzureRmContainerName: 'jctfstate'
+        backendServiceArm: 'jc-devops-admin-sp'
+        backendAzureRmStorageAccountName: 'jcinfrastorage'
+        backendAzureRmContainerName: 'jcstatefiles'
         backendAzureRmKey: 'default_hub_terraform.tfstate'
         workingDirectory: 'root-hub'
     - task: AzureCLI@2
       displayName: 'Select Workspace'
       inputs:
-        azureSubscription: terraform-jc-app
+        azureSubscription: jc-devops-admin-sp
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -48,7 +48,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-out $(env).tfplan -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-jc-app'
+        environmentServiceNameAzureRM: 'jc-devops-admin-sp'
         workingDirectory: 'root-hub'
     - task: PublishBuildArtifacts@1
       enabled: true
@@ -83,15 +83,15 @@ stages:
               inputs:
                 provider: 'azurerm'
                 command: 'init'
-                backendServiceArm: 'terraform-jc-app'
-                backendAzureRmStorageAccountName: 'jcstatefiles1'
-                backendAzureRmContainerName: 'jctfstate'
+                backendServiceArm: 'jc-devops-admin-sp'
+                backendAzureRmStorageAccountName: 'jcinfrastorage'
+                backendAzureRmContainerName: 'jcstatefiles'
                 backendAzureRmKey: 'default_hub_terraform.tfstate'
                 workingDirectory: 'root-hub'
             - task: AzureCLI@2
               displayName: 'Select Workspace'
               inputs:
-                azureSubscription: terraform-jc-app
+                azureSubscription: jc-devops-admin-sp
                 scriptType: 'bash'
                 scriptLocation: 'inlineScript'
                 inlineScript: |
@@ -110,7 +110,7 @@ stages:
                 provider: 'azurerm'
                 command: 'apply'
                 commandOptions: '$(env).tfplan' 
-                environmentServiceNameAzureRM: 'terraform-jc-app'
+                environmentServiceNameAzureRM: 'jc-devops-admin-sp'
                 workingDirectory: 'root-hub'
             - task: PublishBuildArtifacts@1
               enabled: true
@@ -141,15 +141,15 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'terraform-jc-app'
-        backendAzureRmStorageAccountName: 'jcstatefiles1'
-        backendAzureRmContainerName: 'jctfstate'
+        backendServiceArm: 'jc-devops-admin-sp'
+        backendAzureRmStorageAccountName: 'jcinfrastorage'
+        backendAzureRmContainerName: 'jcstatefiles'
         backendAzureRmKey: 'spoke_terraform.tfstate'
         workingDirectory: 'root-spoke'
     - task: AzureCLI@2
       displayName: 'Select Workspace'
       inputs:
-        azureSubscription: terraform-jc-app
+        azureSubscription: jc-devops-admin-sp
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -168,7 +168,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-out $(env)-spoke.tfplan -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-jc-app'
+        environmentServiceNameAzureRM: 'jc-devops-admin-sp'
         workingDirectory: 'root-spoke'
     - task: PublishBuildArtifacts@1
       enabled: true
@@ -194,15 +194,15 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'terraform-jc-app'
-        backendAzureRmStorageAccountName: 'jcstatefiles1'
-        backendAzureRmContainerName: 'jctfstate'
+        backendServiceArm: 'jc-devops-admin-sp'
+        backendAzureRmStorageAccountName: 'jcinfrastorage'
+        backendAzureRmContainerName: 'jcstatefiles'
         backendAzureRmKey: 'spoke_terraform.tfstate'
         workingDirectory: 'root-spoke'
     - task: AzureCLI@2
       displayName: 'Select Workspace'
       inputs:
-        azureSubscription: terraform-jc-app
+        azureSubscription: jc-devops-admin-sp
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
@@ -221,7 +221,7 @@ stages:
         provider: 'azurerm'
         command: 'plan'
         commandOptions: '-out $(env)-spoke.tfplan -parallelism=25'
-        environmentServiceNameAzureRM: 'terraform-jc-app'
+        environmentServiceNameAzureRM: 'jc-devops-admin-sp'
         workingDirectory: 'root-spoke'
     - task: PublishBuildArtifacts@1
       enabled: true
@@ -256,15 +256,15 @@ stages:
                inputs:
                  provider: 'azurerm'
                  command: 'init'
-                 backendServiceArm: 'terraform-jc-app'
-                 backendAzureRmStorageAccountName: 'jcstatefiles1'
-                 backendAzureRmContainerName: 'jctfstate'
+                 backendServiceArm: 'jc-devops-admin-sp'
+                 backendAzureRmStorageAccountName: 'jcinfrastorage'
+                 backendAzureRmContainerName: 'jcstatefiles'
                  backendAzureRmKey: 'spoke_terraform.tfstate'
                  workingDirectory: 'root-spoke'
              - task: AzureCLI@2
                displayName: 'Select Workspace'
                inputs:
-                 azureSubscription: terraform-jc-app
+                 azureSubscription: jc-devops-admin-sp
                  scriptType: 'bash'
                  scriptLocation: 'inlineScript'
                  inlineScript: |
@@ -288,7 +288,7 @@ stages:
                  provider: 'azurerm'
                  command: 'apply'
                  commandOptions: '$(env)-spoke.tfplan' 
-                 environmentServiceNameAzureRM: 'terraform-jc-app'
+                 environmentServiceNameAzureRM: 'jc-devops-admin-sp'
                  workingDirectory: 'root-spoke'
              - script: |
                  az login --identity
@@ -327,15 +327,15 @@ stages:
               inputs:
                 provider: 'azurerm'
                 command: 'init'
-                backendServiceArm: 'terraform-jc-app'
-                backendAzureRmStorageAccountName: 'jcstatefiles1'
-                backendAzureRmContainerName: 'jctfstate'
+                backendServiceArm: 'jc-devops-admin-sp'
+                backendAzureRmStorageAccountName: 'jcinfrastorage'
+                backendAzureRmContainerName: 'jcstatefiles'
                 backendAzureRmKey: 'spoke_terraform.tfstate'
                 workingDirectory: 'root-spoke'
             - task: AzureCLI@2
               displayName: 'Select Workspace'
               inputs:
-                azureSubscription: terraform-jc-app
+                azureSubscription: jc-devops-admin-sp
                 scriptType: 'bash'
                 scriptLocation: 'inlineScript'
                 inlineScript: |
@@ -359,7 +359,7 @@ stages:
                 provider: 'azurerm'
                 command: 'apply'
                 commandOptions: '$(env)-spoke.tfplan' 
-                environmentServiceNameAzureRM: 'terraform-jc-app'
+                environmentServiceNameAzureRM: 'jc-devops-admin-sp'
                 workingDirectory: 'root-spoke'
             - script: |
                  az login --identity

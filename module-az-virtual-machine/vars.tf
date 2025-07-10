@@ -39,7 +39,3 @@ variable "vm-username" {
   default = ""
 }
 
-variable "vm-password" {
-  type = string
-  default = ""
-}

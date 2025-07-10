@@ -19,7 +19,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
   upgrade_mode        = "Manual"
   single_placement_group          = false
   platform_fault_domain_count     = 1
-  disable_password_authentication = false
+  disable_password_authentication = true
 
   source_image_id = data.azurerm_image.image.id
 

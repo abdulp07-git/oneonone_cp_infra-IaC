@@ -12,14 +12,23 @@ resource "azurerm_network_interface" "nic" {
   tags = var.tags
 }
 
+resource "tls_private_key" "rsa-key" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
 resource "azurerm_linux_virtual_machine" "vm" {
   name                = var.name
   resource_group_name = var.resourcegroup
   location            = var.location
   size                = var.vm_size
   admin_username      = var.vm-username
-  admin_password      = var.vm-password
-  disable_password_authentication = false
+  disable_password_authentication = true
+
+  admin_ssh_key {
+    username   = var.vm-username
+    public_key = tls_private_key.rsa-key.public_key_openssh
+  }
 
   network_interface_ids = [
     azurerm_network_interface.nic.id,
