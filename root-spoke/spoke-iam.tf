@@ -23,6 +23,6 @@ module "spoke_aks_network_contributor" {
 module "vmss_aks_admin_role" {
     source             = "../module-az-role-assignment"
     scope_id           = module.spoke_aks.aks_id
-    object_id          = "f2c4c718-b358-403a-ab18-937d91a6843f" //VMSS identity ID
+    object_id          = "d646c287-cd55-4459-9584-5e8cfe833c77" //VMSS identity ID
     role               = "Azure Kubernetes Service Cluster Admin Role"
 }
