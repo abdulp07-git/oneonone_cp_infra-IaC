@@ -59,7 +59,7 @@ module "hub_bastion_vm" {
 
 module "app_acr" {
     source             = "../module-az-acr"
-    name               = "jcappacr2025"
+    name               = "jcapp2025"
     location           = var.location
     resourcegroup      = module.hub_rg.name
     sku                = "Standard"
@@ -98,8 +98,6 @@ module "hub_apim" {
                             module.cert_password.value, 
                             module.cert_password.value,
                             module.cert_password.value, 
-                            module.cert_password.value,
-                            module.cert_password.value
                           ]
   apim-subnet           = module.hub_subnet.subnet_out["apim-subnet"].id
   publisher-name        = "jc"
@@ -211,7 +209,7 @@ module virtual_network_gwy {
 
 module "shared-key" {
     source             = "../module-keyvault-data"
-    secret_name        = "shared-key"
+    secret_name        = "jc-s2s-vpn-psk"
     keyvault_id        = "/subscriptions/fadc0c41-ad76-4df0-8560-a4e844567514/resourceGroups/jc-infra-common-rg/providers/Microsoft.KeyVault/vaults/jc-infra-secrets-kv"
 }
 

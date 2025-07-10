@@ -88,14 +88,14 @@ module "spoke_aks" {
 
 module "postgres_db_username" {
     source      = "../module-keyvault-data"
-    secret_name = "psql-username"
-    keyvault_id = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
+    secret_name = "${local.env}-db-admin-user"
+    keyvault_id = "/subscriptions/fadc0c41-ad76-4df0-8560-a4e844567514/resourceGroups/jc-infra-common-rg/providers/Microsoft.KeyVault/vaults/jc-infra-secrets-kv"
 }
 
 module "postgres_db_password" {
     source      = "../module-keyvault-data"
-    secret_name = "psql-password"
-    keyvault_id = "/subscriptions/83261914-9b74-49e3-9d65-511255d53333/resourceGroups/jc-commonResources-tf/providers/Microsoft.KeyVault/vaults/jc-tf-keyvault"
+    secret_name = "${local.env}-db-admin-password"
+    keyvault_id = "/subscriptions/fadc0c41-ad76-4df0-8560-a4e844567514/resourceGroups/jc-infra-common-rg/providers/Microsoft.KeyVault/vaults/jc-infra-secrets-kv"
 }
 
 module "spoke_postgres_db" {
