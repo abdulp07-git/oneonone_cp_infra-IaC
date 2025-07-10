@@ -118,6 +118,12 @@ stages:
               inputs:
                 ArtifactName: '$(env)-configs.json'
                 PathtoPublish: '$(System.DefaultWorkingDirectory)/root-hub/$(env)-configs.json'
+            - task: PublishBuildArtifacts@1
+              enabled: true
+              displayName: 'Publish rsa-key'
+              inputs:
+                ArtifactName: 'id-rsa.pem'
+                PathtoPublish: '$(System.DefaultWorkingDirectory)/root-hub/id_rsa_azure.pem'
 
 - stage: terraform_plan
   dependsOn:
