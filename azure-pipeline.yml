@@ -297,6 +297,9 @@ stages:
              - script: |
                 kubectl apply -f $(System.DefaultWorkingDirectory)/ingress-controller/controller-v1.12.3-ingress.yaml
                displayName: 'Deploy Ingress'
+             - script: |
+                kubectl apply -f $(System.DefaultWorkingDirectory)/custom-dns/coredns-custom.yml
+               displayName: 'Deploy Coredns Custom' 
 
 - stage: deploy_qa
   dependsOn:
@@ -365,3 +368,6 @@ stages:
             - script: |
                 kubectl apply -f $(System.DefaultWorkingDirectory)/ingress-controller/controller-v1.12.3-ingress.yaml
               displayName: 'Deploy Ingress'
+            - script: |
+                kubectl apply -f $(System.DefaultWorkingDirectory)/custom-dns/coredns-custom.yml
+              displayName: 'Deploy Coredns Custom'

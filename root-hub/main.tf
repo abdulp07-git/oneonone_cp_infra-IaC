@@ -171,8 +171,8 @@ module "local_network_gwy" {
    name                = "jc-${local.env}-localnetgwy"
    location            = var.location
    resourcegroup       = module.hub_rg.name
-   onprem-pip          = "103.107.143.234"
-   onprem-cidr         = ["10.81.0.0/16", "172.15.15.0/24", "192.168.40.0/24", "192.168.43.0/24"]
+   onprem-pip          = "203.115.106.82"
+   onprem-cidr         = ["192.168.40.0/24", "192.168.43.0/24"]
 }
 
 module "vpn_gwy_pip" {
