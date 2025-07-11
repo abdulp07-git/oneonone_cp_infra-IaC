@@ -47,6 +47,12 @@ variable "spoke_cird_map" {
           }
           service_endpoints = ["Microsoft.Storage"]
         },
+        shared-subnet = {
+          cidr_block = "10.2.48.0/20"
+          is_nsg  = true
+          delegation = {}
+          service_endpoints = []
+        },
       },
     },
 
@@ -78,6 +84,12 @@ variable "spoke_cird_map" {
             ]
           }
           service_endpoints = ["Microsoft.Storage"]
+        },
+        shared-subnet = {
+          cidr_block = "10.3.48.0/20"
+          is_nsg  = true
+          delegation = {}
+          service_endpoints = []
         },
       },
     }

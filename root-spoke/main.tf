@@ -113,3 +113,16 @@ module "spoke_postgres_db" {
     adminpassword      = module.postgres_db_password.value
     tags               = local.common_tags
 }
+
+module "spoke_rabbitmq_vm" {
+    source             = "../module-az-virtual-machine"
+    name               = "jc-${local.env}-rabbitmq-vm"
+    location           = var.location
+    resourcegroup      = module.hub_rg.name
+    vm_size            = "Standard_F2"
+    disk_type          = "Standard_LRS"
+    vm-username        = "adminuser"
+    vm_subnetid        = module.hub_subnet.subnet_out["shared-subnet"].id
+    tags               = local.common_tags
+    imageid            = "/subscriptions/fadc0c41-ad76-4df0-8560-a4e844567514/resourceGroups/jc-infra-common-rg/providers/Microsoft.Compute/images/jc-common-vm-image-20250710.5"
+}
