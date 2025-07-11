@@ -118,7 +118,7 @@ module "spoke_rabbitmq_vm" {
     source             = "../module-az-virtual-machine"
     name               = "jc-${local.env}-rabbitmq-vm"
     location           = var.location
-    resourcegroup      = module.spoke_rg.names
+    resourcegroup      = module.spoke_rg.name
     vm_size            = "Standard_F2"
     disk_type          = "Standard_LRS"
     vm-username        = "adminuser"
