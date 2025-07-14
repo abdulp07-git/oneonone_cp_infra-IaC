@@ -19,7 +19,7 @@ locals {
 variable "hub_cird_map" {
   default = {
     default-hub = {
-      vnetcidr = ["10.1.0.0/16"],
+      vnetcidr = ["10.55.0.0/16"],
       subnet = {
         AzureBastionSubnet = {
           cidr_block = "10.55.0.0/20"
