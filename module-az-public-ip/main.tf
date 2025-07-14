@@ -5,6 +5,6 @@ resource "azurerm_public_ip" "publicip" {
   allocation_method   = "Static"
   sku                 = var.sku
   sku_tier            = var.sku_tier
-
+  zones               = var.zone
   tags = var.tags
 }

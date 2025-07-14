@@ -31,6 +31,7 @@ module "hub_bastion_public_ip" {
     resourcegroup      = module.hub_rg.name
     sku                = "Standard"
     sku_tier           = "Regional"
+    zone               = []
     tags               = local.common_tags
 }
 
@@ -145,6 +146,7 @@ module "hub_appgw_public_ip" {
     resourcegroup      = module.hub_rg.name
     sku                = "Standard"
     sku_tier           = "Regional"
+    zone               = [1, 2, 3]
     tags               = local.common_tags
 }
 
@@ -195,6 +197,7 @@ module "vpn_gwy_pip" {
     resourcegroup      = module.hub_rg.name
     sku                = "Standard"
     sku_tier           = "Regional"
+    zone               = []
     tags               = local.common_tags
 }
 
