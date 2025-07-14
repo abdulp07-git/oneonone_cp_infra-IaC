@@ -19,24 +19,24 @@ locals {
 variable "spoke_cird_map" {
   default = {
     dev = {
-      vnetcidr        = ["10.2.0.0/16"],
+      vnetcidr        = ["10.56.0.0/16"],
       aks_svc_cidr    = ["172.16.0.0/20"],
       aks_svc_dns_ip  =  "172.16.0.10",
       subnet = {
         AzureFirewallSubnet = {
-          cidr_block = "10.2.0.0/20"
+          cidr_block = "10.56.0.0/20"
           is_nsg  = false
           delegation = {}
           service_endpoints = []
         },
         aks-subnet = {
-          cidr_block = "10.2.16.0/20"
+          cidr_block = "10.56.16.0/20"
           is_nsg  = true
           delegation = {}
           service_endpoints = []
         },
         db-subnet = {
-          cidr_block = "10.2.32.0/20"
+          cidr_block = "10.56.32.0/20"
           is_nsg  = true
           delegation = {
             name = "postgresdelegation"
@@ -48,7 +48,7 @@ variable "spoke_cird_map" {
           service_endpoints = ["Microsoft.Storage"]
         },
         shared-subnet = {
-          cidr_block = "10.2.48.0/20"
+          cidr_block = "10.56.48.0/20"
           is_nsg  = true
           delegation = {}
           service_endpoints = []
@@ -57,24 +57,24 @@ variable "spoke_cird_map" {
     },
 
   qa = {
-      vnetcidr        = ["10.3.0.0/16"],
+      vnetcidr        = ["10.57.0.0/16"],
       aks_svc_cidr    = ["172.16.16.0/20"],
       aks_svc_dns_ip  =  "172.16.16.10",
       subnet = {
         AzureFirewallSubnet = {
-          cidr_block = "10.3.0.0/20"
+          cidr_block = "10.57.0.0/20"
           is_nsg  = false
           delegation = {}
           service_endpoints = []
         },
         aks-subnet = {
-          cidr_block = "10.3.16.0/20"
+          cidr_block = "10.57.16.0/20"
           is_nsg  = true
           delegation = {}
           service_endpoints = []
         },
         db-subnet = {
-          cidr_block = "10.3.32.0/20"
+          cidr_block = "10.57.32.0/20"
           is_nsg  = true
           delegation = {
             name = "postgresdelegation"
@@ -86,7 +86,7 @@ variable "spoke_cird_map" {
           service_endpoints = ["Microsoft.Storage"]
         },
         shared-subnet = {
-          cidr_block = "10.3.48.0/20"
+          cidr_block = "10.57.48.0/20"
           is_nsg  = true
           delegation = {}
           service_endpoints = []

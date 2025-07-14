@@ -22,37 +22,37 @@ variable "hub_cird_map" {
       vnetcidr = ["10.1.0.0/16"],
       subnet = {
         AzureBastionSubnet = {
-          cidr_block = "10.1.0.0/20"
+          cidr_block = "10.55.0.0/20"
           is_nsg  = true
           delegation = {}
           service_endpoints = []
         },
         vm-subnet = {
-          cidr_block = "10.1.16.0/20"
+          cidr_block = "10.55.16.0/20"
           is_nsg  = true
           delegation = {}
           service_endpoints = []
         },
         vpn-subnet = {
-          cidr_block = "10.1.32.0/20"
+          cidr_block = "10.55.32.0/20"
           is_nsg  = true
           delegation = {}
           service_endpoints = []
         },
         apgw-subnet = {
-          cidr_block = "10.1.48.0/20"
+          cidr_block = "10.55.48.0/20"
           is_nsg  = true
           delegation = {}
           service_endpoints = []
         },
         apim-subnet = {
-          cidr_block = "10.1.64.0/20"
+          cidr_block = "10.55.64.0/20"
           is_nsg  = true
           delegation = {}
           service_endpoints = []
         },
         GatewaySubnet = {
-          cidr_block = "10.1.80.0/20"
+          cidr_block = "10.55.80.0/20"
           is_nsg  = false
           delegation = {}
           service_endpoints = []
