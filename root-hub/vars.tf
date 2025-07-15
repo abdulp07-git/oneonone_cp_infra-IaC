@@ -64,6 +64,7 @@ variable "hub_cird_map" {
 
 variable "api_operations" {
   default = [
+  /**
   {
     name   = "trial-and-demo"
     method = "GET"
@@ -94,9 +95,16 @@ variable "api_operations" {
     url    = "/api/trial-and-demo/v1/health"
     policy = "backend.xml"
   },
+  **/
   {
-    name   = "catch-all"
+    name   = "catch-all-get"
     method = "GET"
+    url    = "/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "catch-all-post"
+    method = "POST"
     url    = "/*"
     policy = "backend.xml"
   }

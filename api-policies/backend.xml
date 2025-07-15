@@ -4,7 +4,7 @@
     <set-header name="Host" exists-action="override">
       <value>@(context.Request.Headers.GetValueOrDefault("Host", ""))</value>
     </set-header>
-    <set-backend-service base-url="http://10.2.16.34" />
+    <set-backend-service base-url="http://10.56.16.34" />
   </inbound>
   <backend>
     <base />

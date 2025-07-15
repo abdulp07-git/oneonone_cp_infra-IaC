@@ -166,12 +166,7 @@ module "hub_app_gw" {
     apgw_subnet        = module.hub_subnet.subnet_out["apgw-subnet"].id
     appgw_publicip     = module.hub_appgw_public_ip.id
     backendfqdns       = module.hub_apim.apim-pvt-ip
-    http_host_names    = [
-                            "api-client-dev.enftbazudev.jaspercolin.com", 
-                            "api-admin-dev.enftbazudev.jaspercolin.com", 
-                            "admin-dev.enftbazudev.jaspercolin.com", 
-                            "dev.enftbazudev.jaspercolin.com"
-                         ]
+    http_host_names    = ["*.enftbazudev.jaspercolin.com"]
     probepath          = "/api/trial-and-demo/v1/health"
     probedomain        = "dev.enftbazudev.jaspercolin.com"
     priority           = 1
