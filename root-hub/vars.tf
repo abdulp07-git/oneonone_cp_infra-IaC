@@ -65,38 +65,14 @@ variable "hub_cird_map" {
 variable "api_operations" {
   default = [
   {
-    name   = "trial-and-demo"
+    name   = "catch-all-get"
     method = "GET"
-    url    = "/api/trial-and-demo/*"
+    url    = "/*"
     policy = "backend.xml"
   },
   {
-    name   = "trial-and-demo-post"
+    name   = "catch-all-post"
     method = "POST"
-    url    = "/api/trial-and-demo/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "trial-and-demo-patch"
-    method = "PATCH"
-    url    = "/api/trial-and-demo/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "trial-and-demo-delete"
-    method = "DELETE"
-    url    = "/api/trial-and-demo/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "healthCheck"
-    method = "GET"
-    url    = "/api/trial-and-demo/v1/health"
-    policy = "backend.xml"
-  },
-  {
-    name   = "catch-all"
-    method = "GET"
     url    = "/*"
     policy = "backend.xml"
   }
