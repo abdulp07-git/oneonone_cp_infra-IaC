@@ -75,31 +75,13 @@ module "hub_apim" {
   location              = var.location
   resourcegroup         = module.hub_rg.name
   domain-name           = [
-                            "api-client-dev.enftbazudev.jaspercolin.com", 
-                            "api-admin-dev.enftbazudev.jaspercolin.com", 
-                            "admin-dev.enftbazudev.jaspercolin.com", 
-                            "api-client-qa.enftbazudev.jaspercolin.com", 
-                            "api-admin-qa.enftbazudev.jaspercolin.com",  
-                            "admin-qa.enftbazudev.jaspercolin.com",
-                            "dev.enftbazudev.jaspercolin.com"
+                            "*.enftbazudev.jaspercolin.com"
                           ]
   cert_data             = [
                             "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx",
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx",
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
                           ]
   cert_password         = [
-                            module.cert_password.value, 
-                            module.cert_password.value, 
-                            module.cert_password.value,
-                            module.cert_password.value, 
-                            module.cert_password.value, 
-                            module.cert_password.value,
-                            module.cert_password.value, 
+                            module.cert_password.value
                           ]
   apim-subnet           = module.hub_subnet.subnet_out["apim-subnet"].id
   publisher-name        = "jc"
