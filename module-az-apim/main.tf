@@ -26,7 +26,7 @@ resource "azurerm_api_management_custom_domain" "customhosts" {
       default_ssl_binding           = false
       negotiate_client_certificate  = false
   }
-  /**
+  
   gateway {
       host_name                     = var.domain-name[1]
       certificate                   = filebase64("${path.cwd}/../certs/${var.cert_data[1]}")
@@ -41,5 +41,36 @@ resource "azurerm_api_management_custom_domain" "customhosts" {
       certificate_password          = var.cert_password[2]
       default_ssl_binding           = false
       negotiate_client_certificate  = false
-  }*/
+  }
+
+  gateway {
+      host_name                     = var.domain-name[3]
+      certificate                   = filebase64("${path.cwd}/../certs/${var.cert_data[3]}")
+      certificate_password          = var.cert_password[3]
+      default_ssl_binding           = false
+      negotiate_client_certificate  = false
+  }
+  
+  gateway {
+      host_name                     = var.domain-name[4]
+      certificate                   = filebase64("${path.cwd}/../certs/${var.cert_data[4]}")
+      certificate_password          = var.cert_password[4]
+      default_ssl_binding           = false
+      negotiate_client_certificate  = false
+  }
+
+  gateway {
+      host_name                     = var.domain-name[5]
+      certificate                   = filebase64("${path.cwd}/../certs/${var.cert_data[5]}")
+      certificate_password          = var.cert_password[5]
+      default_ssl_binding           = false
+      negotiate_client_certificate  = false
+  }
+  gateway {
+      host_name                     = var.domain-name[6]
+      certificate                   = filebase64("${path.cwd}/../certs/${var.cert_data[6]}")
+      certificate_password          = var.cert_password[6]
+      default_ssl_binding           = false
+      negotiate_client_certificate  = false
+  }
 }
