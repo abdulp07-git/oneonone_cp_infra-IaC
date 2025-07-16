@@ -35,7 +35,7 @@ stages:
         CLIENT_SECRET: $(jc-devops-admin-sp-secret)
         SUBSCRIPTION_ID: $(subscription-id)
         TENANT_ID: $(tenant-id)
-        VM_SIZE: "Standard_D4alds_v6"
+        VM_SIZE: "Standard_D4s_v2"
         RG: "jc-infra-common-rg"
         IMGNAME: 'jc-common-vm-image-$(Build.BuildNumber)'
 
