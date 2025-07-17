@@ -5,6 +5,7 @@ resource "azurerm_bastion_host" "bastion" {
   sku                 = var.sku
   copy_paste_enabled  = true
   file_copy_enabled   = true
+  tunneling_enabled   = true
 
   ip_configuration {
     name                 = "${var.name}-ip-config"
