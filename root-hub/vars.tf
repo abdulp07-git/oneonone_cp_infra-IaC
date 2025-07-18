@@ -67,31 +67,223 @@ variable "api_operations" {
   {
     name   = "trial-and-demo"
     method = "GET"
-    url    = "/api/trial-and-demo/*"
+    url    = "/trial-and-demo/api/*"
     policy = "backend.xml"
   },
   {
     name   = "trial-and-demo-post"
     method = "POST"
-    url    = "/api/trial-and-demo/*"
+    url    = "/trial-and-demo/api/*"
     policy = "backend.xml"
   },
   {
-    name   = "trial-and-demo-patch"
-    method = "PATCH"
-    url    = "/api/trial-and-demo/*"
+    name   = "cms"
+    method = "GET"
+    url    = "/cms/api/*"
     policy = "backend.xml"
   },
   {
-    name   = "trial-and-demo-delete"
-    method = "DELETE"
-    url    = "/api/trial-and-demo/*"
+    name   = "cms"
+    method = "POST"
+    url    = "/cms/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "task-manager"
+    method = "GET"
+    url    = "/task-manager/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "task-manager"
+    method = "POST"
+    url    = "/task-manager/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "tenant-manager"
+    method = "GET"
+    url    = "/tenant-manager/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "tenant-manager"
+    method = "POST"
+    url    = "/tenant-manager/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "client-service"
+    method = "GET"
+    url    = "/client-service/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "client-service"
+    method = "POST"
+    url    = "/client-service/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "audit-logs"
+    method = "GET"
+    url    = "/audit-logs/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "audit-logs"
+    method = "POST"
+    url    = "/audit-logs/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "admin-tenant"
+    method = "GET"
+    url    = "/admin-tenant/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "admin-tenant"
+    method = "POST"
+    url    = "/admin-tenant/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "admin-logs"
+    method = "GET"
+    url    = "/admin-logs/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "admin-logs"
+    method = "POST"
+    url    = "/admin-logs/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "reels-service"
+    method = "GET"
+    url    = "/reels-service/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "reels-service"
+    method = "POST"
+    url    = "/reels-service/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "clips-service"
+    method = "GET"
+    url    = "/clips-service/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "clips-service"
+    method = "POST"
+    url    = "/clips-service/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "video-transcoding"
+    method = "GET"
+    url    = "/video-transcoding/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "video-transcoding"
+    method = "POST"
+    url    = "/video-transcoding/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "file-upload"
+    method = "GET"
+    url    = "/file-upload/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "file-upload"
+    method = "POST"
+    url    = "/file-upload/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "projects"
+    method = "GET"
+    url    = "/projects/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "projects"
+    method = "POST"
+    url    = "/projects/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "participants"
+    method = "GET"
+    url    = "/participants/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "participants"
+    method = "POST"
+    url    = "/participants/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "client-frontend"
+    method = "GET"
+    url    = "/client-frontend/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "client-frontend"
+    method = "POST"
+    url    = "/client-frontend/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "admin-frontend"
+    method = "GET"
+    url    = "/admin-frontend/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "admin-frontend"
+    method = "POST"
+    url    = "/admin-frontend/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "admin-service"
+    method = "GET"
+    url    = "/admin-service/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "admin-service"
+    method = "POST"
+    url    = "/admin-service/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "subscription"
+    method = "GET"
+    url    = "/subscription/api/*"
+    policy = "backend.xml"
+  },
+  {
+    name   = "subscription"
+    method = "POST"
+    url    = "/subscription/api/*"
     policy = "backend.xml"
   },
   {
     name   = "healthCheck"
     method = "GET"
-    url    = "/api/trial-and-demo/v1/health"
+    url    = "/trial-and-demo/api/v1/health"
     policy = "backend.xml"
   },
   {

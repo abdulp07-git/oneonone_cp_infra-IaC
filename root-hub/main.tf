@@ -74,33 +74,9 @@ module "hub_apim" {
   name                  = "jc-${local.env}-apimanager"
   location              = var.location
   resourcegroup         = module.hub_rg.name
-  domain-name           = [
-                            "api-client-dev.enftbazudev.jaspercolin.com", 
-                            "api-admin-dev.enftbazudev.jaspercolin.com", 
-                            "admin-dev.enftbazudev.jaspercolin.com", 
-                            "api-client-qa.enftbazudev.jaspercolin.com", 
-                            "api-admin-qa.enftbazudev.jaspercolin.com",  
-                            "admin-qa.enftbazudev.jaspercolin.com",
-                            "dev.enftbazudev.jaspercolin.com"
-                          ]
-  cert_data             = [
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx",
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx",
-                            "STAR-enftbazudev-jaspercolin-com-jul2025.pfx", 
-                          ]
-  cert_password         = [
-                            module.cert_password.value, 
-                            module.cert_password.value, 
-                            module.cert_password.value,
-                            module.cert_password.value, 
-                            module.cert_password.value, 
-                            module.cert_password.value,
-                            module.cert_password.value,
-                          ]
+  domain-name           = ["*.enftbazudev.jaspercolin.com"]
+  cert_data             = ["STAR-enftbazudev-jaspercolin-com-jul2025.pfx"]
+  cert_password         = [module.cert_password.value]
   apim-subnet           = module.hub_subnet.subnet_out["apim-subnet"].id
   publisher-name        = "jc"
   publisher-email       = "jc@jaspercolin.com"
@@ -167,8 +143,8 @@ module "hub_app_gw" {
     appgw_publicip     = module.hub_appgw_public_ip.id
     backendfqdns       = module.hub_apim.apim-pvt-ip
     http_host_names    = ["*.enftbazudev.jaspercolin.com"]
-    probepath          = "/api/trial-and-demo/v1/health"
-    probedomain        = "dev.enftbazudev.jaspercolin.com"
+    probepath          = "/trial-and-demo/api/v1/health"
+    probedomain        = "app.enftbazudev.jaspercolin.com"
     priority           = 1
     cert_data          = filebase64("../certs/STAR-enftbazudev-jaspercolin-com-jul2025.pfx")
     cert_password      = module.cert_password.value
