@@ -65,7 +65,7 @@ variable "hub_cird_map" {
 variable "api_operations" {
   default = [
   {
-    name   = "trial-and-demo"
+    name   = "trial-and-demo-get"
     method = "GET"
     url    = "/trial-and-demo/api/*"
     policy = "backend.xml"
@@ -77,7 +77,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "cms"
+    name   = "cms-get"
     method = "GET"
     url    = "/cms/api/*"
     policy = "backend.xml"
@@ -89,7 +89,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "task-manager"
+    name   = "task-manager-get"
     method = "GET"
     url    = "/task-manager/api/*"
     policy = "backend.xml"
@@ -101,7 +101,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "tenant-manager"
+    name   = "tenant-manager-get"
     method = "GET"
     url    = "/tenant-manager/api/*"
     policy = "backend.xml"
@@ -113,7 +113,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "client-service"
+    name   = "client-service-get"
     method = "GET"
     url    = "/client-service/api/*"
     policy = "backend.xml"
@@ -125,7 +125,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "audit-logs"
+    name   = "audit-logs-get"
     method = "GET"
     url    = "/audit-logs/api/*"
     policy = "backend.xml"
@@ -137,7 +137,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "admin-tenant"
+    name   = "admin-tenant-get"
     method = "GET"
     url    = "/admin-tenant/api/*"
     policy = "backend.xml"
@@ -149,7 +149,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "admin-logs"
+    name   = "admin-logs-get"
     method = "GET"
     url    = "/admin-logs/api/*"
     policy = "backend.xml"
@@ -161,7 +161,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "reels-service"
+    name   = "reels-service-get"
     method = "GET"
     url    = "/reels-service/api/*"
     policy = "backend.xml"
@@ -173,7 +173,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "clips-service"
+    name   = "clips-service-get"
     method = "GET"
     url    = "/clips-service/api/*"
     policy = "backend.xml"
@@ -185,7 +185,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "video-transcoding"
+    name   = "video-transcoding-get"
     method = "GET"
     url    = "/video-transcoding/api/*"
     policy = "backend.xml"
@@ -197,7 +197,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "file-upload"
+    name   = "file-upload-get"
     method = "GET"
     url    = "/file-upload/api/*"
     policy = "backend.xml"
@@ -209,7 +209,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "projects"
+    name   = "projects-get"
     method = "GET"
     url    = "/projects/api/*"
     policy = "backend.xml"
@@ -221,7 +221,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "participants"
+    name   = "participants-get"
     method = "GET"
     url    = "/participants/api/*"
     policy = "backend.xml"
@@ -233,7 +233,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "client-frontend"
+    name   = "client-frontend-get"
     method = "GET"
     url    = "/client-frontend/*"
     policy = "backend.xml"
@@ -245,7 +245,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "admin-frontend"
+    name   = "admin-frontend-get"
     method = "GET"
     url    = "/admin-frontend/*"
     policy = "backend.xml"
@@ -257,7 +257,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "admin-service"
+    name   = "admin-service-get"
     method = "GET"
     url    = "/admin-service/api/*"
     policy = "backend.xml"
@@ -269,7 +269,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "subscription"
+    name   = "subscription-get"
     method = "GET"
     url    = "/subscription/api/*"
     policy = "backend.xml"
@@ -281,7 +281,7 @@ variable "api_operations" {
     policy = "backend.xml"
   },
   {
-    name   = "healthCheck"
+    name   = "healthCheck-get"
     method = "GET"
     url    = "/trial-and-demo/api/v1/health"
     policy = "backend.xml"
