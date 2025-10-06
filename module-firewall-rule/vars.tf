@@ -16,3 +16,11 @@ variable "source_subnet" {
   type    = list(string)
   default = []
 }
+
+variable "priority" {
+  type = string
+}
+
+variable "env" {
+  type = string
+}

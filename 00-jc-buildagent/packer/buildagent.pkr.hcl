@@ -75,7 +75,9 @@ build {
       "install-gitleaks.sh",
       "install-checkov.sh",
       "install-trivy.sh",
+      "install-java.sh",
       "install-docker.sh",
+      "python311.sh",
       "cleanup.sh"
     ]
   }

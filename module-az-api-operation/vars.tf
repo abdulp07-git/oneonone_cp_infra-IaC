@@ -1,14 +1,17 @@
 variable "apim-name" {
+  description = "APIM name from apim module"
   type = string
   default = ""
 }
 
 variable "api-name" {
+  description = "API name from API module"
   type = string
   default = ""
 }
 
 variable "resourcegroup" {
+  description = "APIM resource group"
   type = string
   default = ""
 }

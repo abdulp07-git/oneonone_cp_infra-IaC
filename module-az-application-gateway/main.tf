@@ -1,16 +1,21 @@
-
 resource "azurerm_application_gateway" "network" {
   name                = "${var.name}-app-gateway"
   resource_group_name = var.resourcegroup
   location            = var.location
   zones               = var.zones
+  firewall_policy_id  = var.waf-policy-id
 
+  identity {
+    type = "UserAssigned"
+    identity_ids = [ var.identity ]
+  }
   sku {
     name     = var.sku_tier
     tier     = var.sku_tier
     capacity = var.capacity
   }
 
+  
   gateway_ip_configuration {
     name      = "${var.name}-gateway-ip-configuration"
     subnet_id = var.apgw_subnet
@@ -31,21 +36,27 @@ resource "azurerm_application_gateway" "network" {
     fqdns = var.backendfqdns
   }
 
+  # Updated backend HTTP settings for better large header handling
   backend_http_settings {
     name                  = local.http_setting_name
     cookie_based_affinity = "Disabled"
     port                  = 443
     protocol              = "Https"
-    request_timeout       = 60
+    request_timeout       = 120  # Increased from 60 to 120 seconds
     pick_host_name_from_backend_address = false
     host_name             = null
     probe_name            = local.be-health-probe
+    
+    # Enable connection draining for graceful shutdowns
+    connection_draining {
+      enabled           = true
+      drain_timeout_sec = 60
+    }
   }
 
   ssl_certificate {
-    name     = "${var.name}-cert"
-    data     = var.cert_data
-    password = var.cert_password
+    name                = "${var.name}-cert"
+    key_vault_secret_id = var.cert_data
   }
 
   ssl_policy {
@@ -85,5 +96,4 @@ resource "azurerm_application_gateway" "network" {
       status_code = ["200-399"]
     }
   }
-
 }

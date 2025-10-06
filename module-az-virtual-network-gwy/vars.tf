@@ -14,11 +14,13 @@ variable "resourcegroup" {
 }
 
 variable "gwysubnet" {
+  description = "Gateway subnet"
   type = string
   default = ""
 }
 
 variable "vpn_gwy_pip" {
+  description = "vpn gateway public IP"
   type = string
   default = ""
 }

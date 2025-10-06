@@ -25,5 +25,6 @@ variable "tags" {
 }
 
 variable "subnet_map" {
+  description = "list of subnets"
   default = {}
 }

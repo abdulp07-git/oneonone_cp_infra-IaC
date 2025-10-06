@@ -2,84 +2,71 @@
 #Refer Azure Global required network rules
 
 resource "azurerm_firewall_network_rule_collection" "networkrule" {
-  name                = "NetRules"
+  name                = "NetRules-${var.env}"
   azure_firewall_name = var.fwname
   resource_group_name = var.resourcegroup
-  priority            = 100
+  priority            = var.priority
   action              = "Allow"
 
-
-    rule {
-    name = "konnectivity-agent-udp"
-
-    source_addresses = var.source_subnet
-
-    destination_ports = [
-      "1194",
-    ]
-
-    destination_addresses = [
-      "AzureCloud.${var.region}"
-    ]
-
-    protocols = [
-      "UDP"
-    ]
-  }
-
+  # Allow all network traffic rule
   rule {
-    name = "konnectivity-agent-tcp"
+    name = "allow-all-network-traffic"
 
-    source_addresses = var.source_subnet
+    source_addresses = [
+      "*"  # Allow from any source
+    ]
 
     destination_ports = [
-      "9000",
+      "*"  # Allow all ports
     ]
 
     destination_addresses = [
-      "AzureCloud.${var.region}"
+      "*"  # Allow to any destination
     ]
 
     protocols = [
-      "TCP"
+      "TCP",
+      "UDP",
+      "ICMP"
     ]
   }
-
-   rule {
-    name = "ntp"
-
-    source_addresses = var.source_subnet
-
-    destination_ports = [
-      "123",
-    ]
-
-    destination_fqdns  = [
-      "ntp.ubuntu.com"
-    ]
-
-    protocols = [
-      "UDP"
-    ]
-  }
-  # your rules starts here below
 }
 
-
 resource "azurerm_firewall_application_rule_collection" "applicationrule" {
-  name                = "AppRules"
+  name                = "AppRules-${var.env}"
   azure_firewall_name = var.fwname
   resource_group_name = var.resourcegroup
-  priority            = 100
+  priority            = var.priority
   action              = "Allow"
 
+  # Allow all HTTP traffic
   rule {
-    name = "konnectivity-agent"
+    name = "allow-all-http"
 
-    source_addresses = var.source_subnet
+    source_addresses = [
+      "*"  # Allow from any source
+    ]
 
     target_fqdns = [
-      "*.hcp.${var.region}.azmk8s.io",
+      "*"  # Allow to any FQDN
+    ]
+
+    protocol {
+      port = "80"
+      type = "Http"
+    }
+  }
+
+  # Allow all HTTPS traffic
+  rule {
+    name = "allow-all-https"
+
+    source_addresses = [
+      "*"  # Allow from any source
+    ]
+
+    target_fqdns = [
+      "*"  # Allow to any FQDN
     ]
 
     protocol {
@@ -88,124 +75,37 @@ resource "azurerm_firewall_application_rule_collection" "applicationrule" {
     }
   }
 
+  # Allow all custom port traffic (if needed)
   rule {
-    name = "mcr"
+    name = "allow-all-custom-ports"
 
-    source_addresses = var.source_subnet
+    source_addresses = [
+      "*"  # Allow from any source
+    ]
 
     target_fqdns = [
-      "mcr.microsoft.com",
+      "*"  # Allow to any FQDN
     ]
 
     protocol {
-      port = "443"
-      type = "Https"
-    }
-  }
-
-    rule {
-    name = "mcrstg"
-
-    source_addresses = var.source_subnet
-
-    target_fqdns = [
-      "*.data.mcr.microsoft.com", 
-      "mcr-0001.mcr-msedge.net"
-    ]
-
-    protocol {
-      port = "443"
-      type = "Https"
-    }
-  }
-
-  rule {
-    name = "azapi"
-
-    source_addresses = var.source_subnet
-
-    target_fqdns = [
-      "management.azure.com"
-    ]
-
-    protocol {
-      port = "443"
-      type = "Https"
+      port = "8080"
+      type = "Http"
     }
   }
 
   rule {
-    name = "entra"
+    name = "allow-all-custom-https"
 
-    source_addresses = var.source_subnet
+    source_addresses = [
+      "*"  # Allow from any source
+    ]
 
     target_fqdns = [
-      "login.microsoftonline.com"
+      "*"  # Allow to any FQDN
     ]
 
     protocol {
-      port = "443"
-      type = "Https"
-    }
-  }
-
-  rule {
-    name = "azpackages"
-
-    source_addresses = var.source_subnet
-
-    target_fqdns = [
-      "packages.microsoft.com"
-    ]
-
-    protocol {
-      port = "443"
-      type = "Https"
-    }
-  }
-
-  rule {
-    name = "cnimirror"
-
-    source_addresses = var.source_subnet
-
-    target_fqdns = [
-      "acs-mirror.azureedge.net"
-    ]
-
-    protocol {
-      port = "443"
-      type = "Https"
-    }
-  }
-
-  rule {
-    name = "cnipackages"
-
-    source_addresses = var.source_subnet
-
-    target_fqdns = [
-      "packages.aks.azure.com"
-    ]
-
-    protocol {
-      port = "443"
-      type = "Https"
-    }
-  }
-
-# your rules starts here below
-   rule {
-    name = "sampleruledockerio"
-
-    source_addresses = var.source_subnet
-
-    target_fqdns = [
-      "*"
-    ]
-
-    protocol {
-      port = "443"
+      port = "8443"
       type = "Https"
     }
   }

@@ -50,6 +50,8 @@ stages:
         commandOptions: '-out $(env).tfplan -parallelism=25'
         environmentServiceNameAzureRM: 'jc-devops-admin-sp'
         workingDirectory: 'root-hub'
+      env: 
+        TF_VAR_temp_dir: $(Agent.TempDirectory)
     - task: PublishBuildArtifacts@1
       enabled: true
       displayName: 'Publish TF Plan'
@@ -112,19 +114,38 @@ stages:
                 commandOptions: '$(env).tfplan' 
                 environmentServiceNameAzureRM: 'jc-devops-admin-sp'
                 workingDirectory: 'root-hub'
+              env: 
+                TF_VAR_temp_dir: $(Agent.TempDirectory)
             - task: PublishBuildArtifacts@1
               enabled: true
               displayName: 'Publish Hub Config'
               inputs:
                 ArtifactName: '$(env)-configs.json'
-                PathtoPublish: '$(System.DefaultWorkingDirectory)/root-hub/$(env)-configs.json'
+                PathtoPublish: '$(Agent.TempDirectory)/$(env)-configs.json'
             
             - task: PublishBuildArtifacts@1
               enabled: true
               displayName: 'Publish rsa-key'
               inputs:
-                ArtifactName: 'id-rsa.pem'
-                PathtoPublish: '$(System.DefaultWorkingDirectory)/root-hub/id_rsa_azure.pem'  
+                ArtifactName: 'jc-$(env)-bastion-vm.pem'
+                PathtoPublish: '$(Agent.TempDirectory)/jc-$(env)-bastion-vm.pem' 
+
+            - task: PublishBuildArtifacts@1
+              enabled: true
+              displayName: 'Publish vault-key'
+              inputs:
+                ArtifactName: 'jc-$(env)-vault-vm.pem'
+                PathtoPublish: '$(Agent.TempDirectory)/jc-$(env)-vault-vm.pem'
+
+            - task: PublishBuildArtifacts@1
+              enabled: true
+              displayName: 'Publish sonar-key'
+              inputs:
+                ArtifactName: 'jc-sonarcube-vm.pem'
+                PathtoPublish: '$(Agent.TempDirectory)/jc-sonarcube-vm.pem'
+                
+
+
 - stage: terraform_plan
   dependsOn:
       - deploy_hub
@@ -176,6 +197,8 @@ stages:
         commandOptions: '-out $(env)-spoke.tfplan -parallelism=25'
         environmentServiceNameAzureRM: 'jc-devops-admin-sp'
         workingDirectory: 'root-spoke'
+      env: 
+        TF_VAR_temp_dir: $(Agent.TempDirectory)
     - task: PublishBuildArtifacts@1
       enabled: true
       displayName: 'Publish TF Plan'
@@ -183,10 +206,10 @@ stages:
         ArtifactName: '$(env)-spoke.tfplan'
         PathtoPublish: '$(System.DefaultWorkingDirectory)/root-spoke/$(env)-spoke.tfplan'
 
-  - job: tf_plan_qa
-    displayName: 'TF Plan QA'
+  - job: tf_plan_uat
+    displayName: 'TF Plan uat'
     variables:
-      env: 'qa'
+      env: 'uat'
     steps:
     - checkout: self
       persistCredentials: true
@@ -229,6 +252,8 @@ stages:
         commandOptions: '-out $(env)-spoke.tfplan -parallelism=25'
         environmentServiceNameAzureRM: 'jc-devops-admin-sp'
         workingDirectory: 'root-spoke'
+      env: 
+        TF_VAR_temp_dir: $(Agent.TempDirectory)
     - task: PublishBuildArtifacts@1
       enabled: true
       displayName: 'Publish TF Plan'
@@ -296,20 +321,22 @@ stages:
                  commandOptions: '$(env)-spoke.tfplan' 
                  environmentServiceNameAzureRM: 'jc-devops-admin-sp'
                  workingDirectory: 'root-spoke'
+               env: 
+                 TF_VAR_temp_dir: $(Agent.TempDirectory)
              
              - task: PublishBuildArtifacts@1
                enabled: true
                displayName: 'Publish rabbitmq rsa-key'
                inputs:
-                ArtifactName: 'rabbitmq-dev-id-rsa.pem'
-                PathtoPublish: '$(System.DefaultWorkingDirectory)/root-spoke/id_rsa_azure.pem'
+                ArtifactName: 'jc-$(env)-rabbitmq-vm.pem'
+                PathtoPublish: '$(Agent.TempDirectory)/jc-$(env)-rabbitmq-vm.pem'
              
              - task: PublishBuildArtifacts@1
                enabled: true
                displayName: 'Publish mongodb rsa-key'
                inputs:
-                ArtifactName: 'mongodb-dev-id-rsa.pem'
-                PathtoPublish: '$(System.DefaultWorkingDirectory)/root-spoke/id_rsa_azure.pem'
+                ArtifactName: 'jc-$(env)-mongodb-vm.pem'
+                PathtoPublish: '$(Agent.TempDirectory)/jc-$(env)-mongodb-vm.pem'
              
              - script: |
                  az login --identity
@@ -322,17 +349,17 @@ stages:
                 kubectl apply -f $(System.DefaultWorkingDirectory)/custom-dns/coredns-custom.yml
                displayName: 'Deploy Coredns Custom' 
 
-- stage: deploy_qa
+- stage: deploy_uat
   dependsOn:
-    - deploy_dev
-  displayName: 'Deploy QA'
+    - terraform_plan
+  displayName: 'Deploy UAT'
   jobs:
-  - deployment: tf_deploy_qa
-    displayName: 'TF Deploy qa'
+  - deployment: tf_deploy_uat
+    displayName: 'TF Deploy uat'
     environment: 'jc-infra-deploy'
     timeoutInMinutes: 120
     variables:
-      env: 'qa'
+      env: 'uat'
     strategy:
       runOnce:
         deploy:
@@ -374,6 +401,8 @@ stages:
               inputs:
                 artifactName: 'default-hub-configs.json'
                 path: '$(System.DefaultWorkingDirectory)/root-spoke'
+
+
             - task: TerraformTask@5
               displayName: Run TF Apply
               inputs:
@@ -382,27 +411,33 @@ stages:
                 commandOptions: '$(env)-spoke.tfplan' 
                 environmentServiceNameAzureRM: 'jc-devops-admin-sp'
                 workingDirectory: 'root-spoke'
+              env: 
+                TF_VAR_temp_dir: $(Agent.TempDirectory)
+            
             - task: PublishBuildArtifacts@1
               enabled: true
-              displayName: 'Publish rsa-key'
+              displayName: 'Publish rabbitmq rsa-key'
               inputs:
-                ArtifactName: 'rabbitmq-qa-id-rsa.pem'
-                PathtoPublish: '$(System.DefaultWorkingDirectory)/root-spoke/id_rsa_azure.pem'
-            
+                  ArtifactName: 'jc-$(env)-rabbitmq-vm.pem'
+                  PathtoPublish: '$(Agent.TempDirectory)/jc-$(env)-rabbitmq-vm.pem'
+             
             - task: PublishBuildArtifacts@1
               enabled: true
               displayName: 'Publish mongodb rsa-key'
               inputs:
-                ArtifactName: 'mongodb-qa-id-rsa.pem'
-                PathtoPublish: '$(System.DefaultWorkingDirectory)/root-spoke/id_rsa_azure.pem'
+                  ArtifactName: 'jc-$(env)-mongodb-vm.pem'
+                  PathtoPublish: '$(Agent.TempDirectory)/jc-$(env)-mongodb-vm.pem'
             
             - script: |
                  az login --identity
-                 az aks get-credentials --resource-group jc-qa-spoke-rg --name jc-qa-spoke-aks --overwrite-existing --admin
+                 az aks get-credentials --resource-group jc-uat-spoke-rg --name jc-uat-spoke-aks --overwrite-existing --admin
               displayName: 'AKS Login'
             - script: |
                 kubectl apply -f $(System.DefaultWorkingDirectory)/ingress-controller/controller-v1.12.3-ingress.yaml
               displayName: 'Deploy Ingress'
+            - script: |
+                kubectl apply -f $(System.DefaultWorkingDirectory)/ingress-controller/ingress-configmap.yaml
+              displayName: 'Deploy configMap'
             - script: |
                 kubectl apply -f $(System.DefaultWorkingDirectory)/custom-dns/coredns-custom.yml
               displayName: 'Deploy Coredns Custom'

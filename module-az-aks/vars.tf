@@ -1,60 +1,104 @@
 variable "name" {
+  description = "Name of the AKS cluster"
   type    = string
   default = ""
 }
 
 variable "location" {
+  description = "Location of the AKS cluster"
   type    = string
   default = ""
 }
 
 variable "resourcegroup" {
+  description = "Resource group of the AKS cluster"
   type    = string
   default = ""
 }
 
 variable "tags" {
-  description = ""
+  description = "Tags for AKS"
   type        = map(string)
   default     = {}
 }
 
 variable "vmsize" {
-  type    = string
-  default = ""
+  description = "VM size used for AKS default node pool"
+  type        = string
+  default     = ""
 }
 
 variable "subnetid" {
-  type    = string
-  default = ""
+  description = "Subnet of AKS"
+  type        = string
+  default     = ""
 }
 
 variable "min_node_count" {
-  type    = string
-  default = ""
+  description = "Minimum Node count"
+  type        = string
+  default     = ""
 }
 
 variable "max_node_count" {
-  type    = string
-  default = ""
+  description = "Maximum Node count"
+  type        = string
+  default     = ""
 }
 
 variable "aksversion" {
-  type    = string
-  default = ""
+  description = "AKS version"
+  type        = string
+  default     = ""
 }
 
 variable "sku" {
-  type    = string
-  default = ""
+  description = "AKS SKU"
+  type        = string
+  default     = ""
 }
 
 variable "aks_svc_cidr" {
-  type    = list(string)
-  default = []
+  description = "CIDR for the AKS services"
+  type        = list(string)
+  default     = []
 }
 
 variable "aks_svc_dns_ip" {
+  description = "Service DNS IP"
   type    = string
   default = ""
+}
+
+variable "log_analytics_workspace_id" {
+  description = "Taken from monitor module. OTEL send logs to log analytics"
+  type = string
+}
+
+variable "data_collection_rule_id" {
+  description = "Taken from monitor module. For Prometheus"
+  type = string
+}
+
+variable "cpu_vmsize" {
+  description = "VM size used for CPU intensive node pool"
+  type        = string
+  default     = "Standard_F4s_v2"
+}
+
+variable "cpu_nodcount" {
+  description = "Initial node count for CPU node pool"
+  type        = number
+  default     = 0
+}
+
+variable "cpu_minnode" {
+  description = "Minimum node count for CPU node pool"
+  type = number
+  default = 0
+}
+variable "cpu_maxnode" {
+  description = "Maximum node count for CPU node pool"
+  type = number
+  default = 10
 }

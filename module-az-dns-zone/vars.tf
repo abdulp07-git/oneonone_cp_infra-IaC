@@ -1,4 +1,5 @@
 variable "name" {
+  description = "Name of the DNS zone need to be created"
   type    = string
   default = ""
 }

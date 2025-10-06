@@ -17,6 +17,7 @@ locals {
 }
 
 variable "hub_cird_map" {
+  description = "Vnet subnet details"
   default = {
     default-hub = {
       vnetcidr = ["10.55.0.0/16"],
@@ -56,6 +57,18 @@ variable "hub_cird_map" {
           is_nsg  = false
           delegation = {}
           service_endpoints = []
+        },
+        AzureFirewallSubnet = {
+          cidr_block = "10.55.96.0/20"
+          is_nsg  = false
+          delegation = {}
+          service_endpoints = []
+        },
+        AzureFirewallManagementSubnet = {
+          cidr_block = "10.55.112.0/20"
+          is_nsg  = false
+          delegation = {}
+          service_endpoints = []
         }
       }
     }
@@ -64,226 +77,48 @@ variable "hub_cird_map" {
 
 variable "api_operations" {
   default = [
+  
   {
-    name   = "trial-and-demo-get"
+    name   = "api-get"
     method = "GET"
-    url    = "/trial-and-demo/api/*"
+    url    = "/api/*"
     policy = "backend.xml"
   },
   {
-    name   = "trial-and-demo-post"
+    name   = "api-post"
     method = "POST"
-    url    = "/trial-and-demo/api/*"
+    url    = "/api/*"
     policy = "backend.xml"
   },
   {
-    name   = "cms-get"
-    method = "GET"
-    url    = "/cms/api/*"
+    name   = "api-option"
+    method = "OPTIONS"
+    url    = "/api/*"
     policy = "backend.xml"
   },
   {
-    name   = "cms"
-    method = "POST"
-    url    = "/cms/api/*"
+    name   = "api-put"
+    method = "PUT"
+    url    = "/api/*"
     policy = "backend.xml"
   },
   {
-    name   = "task-manager-get"
-    method = "GET"
-    url    = "/task-manager/api/*"
+    name   = "api-delete"
+    method = "DELETE"
+    url    = "/api/*"
     policy = "backend.xml"
   },
   {
-    name   = "task-manager"
-    method = "POST"
-    url    = "/task-manager/api/*"
+    name   = "api-patch"
+    method = "PATCH"
+    url    = "/api/*"
     policy = "backend.xml"
   },
-  {
-    name   = "tenant-manager-get"
-    method = "GET"
-    url    = "/tenant-manager/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "tenant-manager"
-    method = "POST"
-    url    = "/tenant-manager/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "client-service-get"
-    method = "GET"
-    url    = "/client-service/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "client-service"
-    method = "POST"
-    url    = "/client-service/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "audit-logs-get"
-    method = "GET"
-    url    = "/audit-logs/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "audit-logs"
-    method = "POST"
-    url    = "/audit-logs/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "admin-tenant-get"
-    method = "GET"
-    url    = "/admin-tenant/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "admin-tenant"
-    method = "POST"
-    url    = "/admin-tenant/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "admin-logs-get"
-    method = "GET"
-    url    = "/admin-logs/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "admin-logs"
-    method = "POST"
-    url    = "/admin-logs/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "reels-service-get"
-    method = "GET"
-    url    = "/reels-service/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "reels-service"
-    method = "POST"
-    url    = "/reels-service/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "clips-service-get"
-    method = "GET"
-    url    = "/clips-service/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "clips-service"
-    method = "POST"
-    url    = "/clips-service/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "video-transcoding-get"
-    method = "GET"
-    url    = "/video-transcoding/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "video-transcoding"
-    method = "POST"
-    url    = "/video-transcoding/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "file-upload-get"
-    method = "GET"
-    url    = "/file-upload/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "file-upload"
-    method = "POST"
-    url    = "/file-upload/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "projects-get"
-    method = "GET"
-    url    = "/projects/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "projects"
-    method = "POST"
-    url    = "/projects/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "participants-get"
-    method = "GET"
-    url    = "/participants/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "participants"
-    method = "POST"
-    url    = "/participants/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "client-frontend-get"
-    method = "GET"
-    url    = "/client-frontend/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "client-frontend"
-    method = "POST"
-    url    = "/client-frontend/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "admin-frontend-get"
-    method = "GET"
-    url    = "/admin-frontend/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "admin-frontend"
-    method = "POST"
-    url    = "/admin-frontend/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "admin-service-get"
-    method = "GET"
-    url    = "/admin-service/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "admin-service"
-    method = "POST"
-    url    = "/admin-service/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "subscription-get"
-    method = "GET"
-    url    = "/subscription/api/*"
-    policy = "backend.xml"
-  },
-  {
-    name   = "subscription"
-    method = "POST"
-    url    = "/subscription/api/*"
-    policy = "backend.xml"
-  },
+
   {
     name   = "healthCheck-get"
     method = "GET"
-    url    = "/trial-and-demo/api/v1/health"
+    url    = "/api/trial-and-demo/v1/health"
     policy = "backend.xml"
   },
   {
@@ -299,4 +134,26 @@ variable "api_operations" {
     policy = "backend.xml"
   }
 ]
+}
+
+variable "temp_dir" {
+  type = string
+  default = ""
+}
+
+
+variable "common-network" {
+  default = {
+    common-vnet = {
+      vnetcidr = ["10.75.0.0/16"],
+      subnet = {
+        vm-subnet = {
+          cidr_block = "10.75.0.0/20"
+          is_nsg  = true
+          delegation = {}
+          service_endpoints = []
+        }
+      }
+    }
+  }
 }

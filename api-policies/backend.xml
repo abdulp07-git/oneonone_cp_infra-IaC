@@ -1,6 +1,38 @@
 <policies>
   <inbound>
     <base />
+    <set-variable name="hostHeader" value="@(context.Request.Headers.GetValueOrDefault("Host", ""))" />
+    <choose>
+      <when condition="@(((string)context.Variables["hostHeader"]).EndsWith("uat.enftbazudev.jaspercolin.com"))">
+        <set-backend-service base-url="http://10.57.16.34" />
+      </when>
+      <when condition="@(((string)context.Variables["hostHeader"]).EndsWith("dev.enftbazudev.jaspercolin.com"))">
+        <set-backend-service base-url="http://10.56.16.34" />
+      </when>
+      <when condition="@(((string)context.Variables["hostHeader"]).EndsWith("qa.enftbazudev.jaspercolin.com"))">
+        <set-backend-service base-url="http://10.56.16.34" />
+      </when>
+    </choose>
+    <set-header name="Host" exists-action="override">
+      <value>@((string)context.Variables["hostHeader"])</value>
+    </set-header>
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>
+
+
+
+<!-- <policies>
+  <inbound>
+    <base />
     <set-header name="Host" exists-action="override">
       <value>@(context.Request.Headers.GetValueOrDefault("Host", ""))</value>
     </set-header>
@@ -15,4 +47,4 @@
   <on-error>
     <base />
   </on-error>
-</policies>
+</policies> -->

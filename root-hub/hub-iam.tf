@@ -1,3 +1,4 @@
+# Role assignment for VMSS to push images to ACR
 module "vmss_push_role" {
     source             = "../module-az-role-assignment"
     scope_id           = module.app_acr.acr_id

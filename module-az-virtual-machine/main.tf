@@ -1,3 +1,16 @@
+
+resource "azurerm_public_ip" "public_ip" {
+  count               = var.enable_public_ip ? 1 : 0
+  name                = "${var.name}-public-ip"
+  location            = var.location
+  resource_group_name = var.resourcegroup
+  allocation_method   = "Static"
+  sku                 = "Standard"
+
+  tags = var.tags
+}
+
+
 resource "azurerm_network_interface" "nic" {
   name                = "${var.name}-nic"
   location            = var.location
@@ -7,6 +20,7 @@ resource "azurerm_network_interface" "nic" {
     name                          = "${var.name}-ip-internal"
     subnet_id                     = var.vm_subnetid
     private_ip_address_allocation = "Dynamic"
+    public_ip_address_id          = var.enable_public_ip ? azurerm_public_ip.public_ip[0].id : null
   }
 
   tags = var.tags

@@ -19,21 +19,16 @@ locals {
 variable "spoke_cird_map" {
   default = {
     dev = {
+      rule-priority   = 100,
       vnetcidr        = ["10.56.0.0/16"],
       aks_svc_cidr    = ["172.16.0.0/20"],
       aks_svc_dns_ip  =  "172.16.0.10",
       subnet = {
-        AzureFirewallSubnet = {
-          cidr_block = "10.56.0.0/20"
-          is_nsg  = false
-          delegation = {}
-          service_endpoints = []
-        },
         aks-subnet = {
           cidr_block = "10.56.16.0/20"
           is_nsg  = true
           delegation = {}
-          service_endpoints = []
+          service_endpoints = ["Microsoft.Storage"]
         },
         db-subnet = {
           cidr_block = "10.56.32.0/20"
@@ -51,27 +46,22 @@ variable "spoke_cird_map" {
           cidr_block = "10.56.48.0/20"
           is_nsg  = true
           delegation = {}
-          service_endpoints = []
+          service_endpoints = ["Microsoft.Storage"]
         },
       },
     },
 
-  qa = {
+  uat = {
+      rule-priority   = 101,
       vnetcidr        = ["10.57.0.0/16"],
       aks_svc_cidr    = ["172.16.16.0/20"],
       aks_svc_dns_ip  =  "172.16.16.10",
       subnet = {
-        AzureFirewallSubnet = {
-          cidr_block = "10.57.0.0/20"
-          is_nsg  = false
-          delegation = {}
-          service_endpoints = []
-        },
         aks-subnet = {
           cidr_block = "10.57.16.0/20"
           is_nsg  = true
           delegation = {}
-          service_endpoints = []
+          service_endpoints = ["Microsoft.Storage"]
         },
         db-subnet = {
           cidr_block = "10.57.32.0/20"
@@ -89,7 +79,7 @@ variable "spoke_cird_map" {
           cidr_block = "10.57.48.0/20"
           is_nsg  = true
           delegation = {}
-          service_endpoints = []
+          service_endpoints = ["Microsoft.Storage"]
         },
       },
     }
@@ -101,4 +91,9 @@ locals {
   artifact = "${path.cwd}/default-hub-configs.json" 
   data = file(local.artifact)
   hub_config = jsondecode(local.data)
+}
+
+variable "temp_dir" {
+  type = string
+  default = ""
 }

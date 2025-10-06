@@ -20,6 +20,7 @@ variable "tags" {
 }
 
 variable "sku" {
+  description = "Specifies sku for ACR"
   type    = string
   default = ""
 }

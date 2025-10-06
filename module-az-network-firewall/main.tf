@@ -12,5 +12,11 @@ resource "azurerm_firewall" "firewall" {
     public_ip_address_id = var.publicip
   }
 
+    management_ip_configuration {
+    name                  = "fw-mgmt-ip-config"
+    subnet_id             = var.mngmnt_subnet
+    public_ip_address_id  = var.mngmnt_pip
+  }
+
   tags = var.tags
 }

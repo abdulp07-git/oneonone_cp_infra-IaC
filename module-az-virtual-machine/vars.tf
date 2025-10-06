@@ -42,3 +42,27 @@ variable "vm-username" {
 variable "imageid" {
   type = string
 }
+
+variable "temp_dir" {
+  description = "To publish pem file in the pipeline"
+  type = string
+  default = ""
+}
+
+variable "enable_public_ip" {
+  description = "Enable public IP for the VM"
+  type        = bool
+  default     = false
+}
+
+variable "public_ip_allocation_method" {
+  description = "Allocation method for public IP"
+  type        = string
+  default     = "Static"
+}
+
+variable "public_ip_sku" {
+  description = "SKU for public IP"
+  type        = string
+  default     = "Standard"
+}
