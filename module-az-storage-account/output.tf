@@ -1,53 +1,66 @@
+# ==========================================
+# Storage Account Outputs
+# ==========================================
+# These outputs provide essential information for:
+# - Azure Front Door origin configuration
+# - Container creation in blob storage
+# - Monitoring and management integrations
+# - RBAC and access control assignments
+
+# ==========================================
+# Storage Account Name
+# ==========================================
+
 output "storage_account_name" {
-  description = "The name of the storage account"
+  description = <<-EOT
+    The globally unique name of the storage account.
+    
+    Used by:
+    - module-az-spoke-frontdoor: Origin hostname configuration
+    - Azure Front Door: Private link target identification
+    - Container module: Parent storage account reference
+    - Monitoring: Metrics and diagnostics configuration
+    
+    Example: "jcdevstatcstorage82025"
+  EOT
   value       = azurerm_storage_account.main.name
 }
 
+# ==========================================
+# Storage Account Resource ID
+# ==========================================
 output "storage_account_id" {
-  description = "The ID of the storage account"
+  description = <<-EOT
+    Full Azure resource ID of the storage account.
+    
+    Used by:
+    - Azure Front Door: Private link target configuration
+    - module-az-container: Container creation in this storage account
+    - RBAC assignments: Granting permissions to managed identities
+    - Azure Policy: Compliance and governance rules
+    - Diagnostic settings: Logging and monitoring setup
+    
+    Format: /subscriptions/{sub-id}/resourceGroups/{rg}/providers/Microsoft.Storage/storageAccounts/{name}
+  EOT
   value       = azurerm_storage_account.main.id
 }
 
-# output "primary_blob_endpoint" {
-#   description = "The primary blob endpoint URL"
-#   value       = azurerm_storage_account.main.primary_blob_endpoint
-# }
 
-# output "container_name" {
-#   description = "The name of the blob container"
-#   value       = azurerm_storage_container.main.name
-# }
 
-# output "private_endpoint_ip" {
-#   description = "Private endpoint IP address"
-#   value       = data.azurerm_private_endpoint_connection.blob.private_service_connection[0].private_ip_address
-# }
-
-# output "frontdoor_origin_hostname" {
-#   description = "Front Door origin hostname (without https://)"
-#   value       = trimsuffix(replace(azurerm_storage_account.main.primary_blob_endpoint, "https://", ""), "/")
-# }
-
-# output "frontdoor_origin_path" {
-#   description = "Front Door origin path (container path)"
-#   value       = "/${azurerm_storage_container.main.name}"
-# }
-
-# output "full_origin_url" {
-#   description = "Complete origin URL (blob endpoint + container)"
-#   value       = "${azurerm_storage_account.main.primary_blob_endpoint}${azurerm_storage_container.main.name}"
-# }
-
-# output "private_endpoint_id" {
-#   description = "Private endpoint ID"
-#   value       = azurerm_private_endpoint.blob.id
-# }
-
-# output "private_endpoint_name" {
-#   description = "Private endpoint name"
-#   value       = azurerm_private_endpoint.blob.name
-# }
-
+# ==========================================
+# Storage Account Resource Group
+# ==========================================
 output "storage_rg" {
+  description = <<-EOT
+    Resource group name where the storage account is deployed.
+    
+    Used by:
+    - Infrastructure management scripts
+    - Cost allocation and tracking
+    - Resource organization and governance
+    - Backup and disaster recovery procedures
+    
+    Helps identify which spoke environment this storage belongs to.
+  EOT
   value = azurerm_storage_account.main.resource_group_name
 }

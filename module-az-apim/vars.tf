@@ -1,70 +1,86 @@
+# ==========================================
+# API Management (APIM) Configuration Variables
+# ==========================================
+# This module creates an Azure API Management instance with:
+# - Internal VNet integration for private access
+# - Multiple custom domain support with SSL certificates
+# - User-assigned managed identity for Key Vault access
+# - Integration with Application Gateway for public exposure
+#
+# APIM Role in Hub Architecture:
+# - Acts as the central API gateway for all spoke environments
+# - Routes requests to appropriate AKS clusters based on subdomain
+# - Performs API validation, transformation, and policy enforcement
+# - Provides unified API management across dev, uat, and prod
+# ==========================================
+
 variable "location" {
-  description = "APIM location"
+  description = "Azure region for APIM deployment. Must match the hub resource group location"
   type = string
   default = ""
 }
 
 variable "resourcegroup" {
-  description = "APIM resource group"
+  description = "Hub resource group name where APIM will be deployed"
   type = string
   default = ""
 }
 
 variable "name" {
-  description = "APIM name"
+  description = "Name of the API Management instance. Will be used in the Azure management portal and for resource identification"
   type = string
   default = ""
 }
 
 variable "domain-name" {
-  description = "Custom domain names used for APIM"
+  description = "List of custom domain names for APIM gateway endpoints."
   type = list(string)
   default = []
 }
 
 variable "identity" {
-  description = "Identity created for APIM"
+  description = "User-assigned managed identity resource ID. Used to access Key Vault for certificate retrieval without storing credentials"
   type = string
 }
 
 variable "cert_data" {
-  description = "Holds certificate for each APIM domain"
+  description = "List of Key Vault secret IDs containing SSL certificates for custom domains."
   type = list(string)
   default = []
 }
 
 variable "cert_password" {
-  description = "Passwords for each certificate for the APIM domains"
+  description = "List of passwords for SSL certificates (if password-protected)"
   type = list(string)
   default = []
 }
 
 variable "apim-subnet" {
-  description = "APIM deployment subnet"
+  description = "Subnet ID where APIM will be deployed (Internal VNet mode)"
   type = string
   default = ""
 }
 
 variable "publisher-name" {
-  description = "APIM publisher"
+  description = "Organization or publisher name displayed in the developer portal and API documentation"
   type = string
   default = ""
 }
 
 variable "publisher-email" {
-  description = "APIM publisher email"
+  description = "Contact email for the API publisher. Used for notifications and developer portal communications"
   type = string
   default = ""
 }
 
 variable "apim-sku" {
-  description = "SKU used for APIM"
+  description = "APIM SKU and capacity in format"
   type = string
   default = ""
 }
 
 variable "tags" {
-  description = "tags"
+  description = "Map of tags for resource organization and cost tracking. Applied to APIM and all related resources"
   type        = map(string)
   default     = {}
 }
