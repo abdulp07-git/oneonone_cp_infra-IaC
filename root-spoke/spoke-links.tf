@@ -131,6 +131,18 @@ module "vmss_aks_dns_link" {
     tags               = local.common_tags
 }
 
+
+# VMSS Vnet link with postgres DNS zone for DbOps
+module "vmss_postgres_dns_link" {
+    source             = "../module-az-dns-zone-link"
+    name               = "jc-${local.env}-vmss-postgres"
+    location           = var.location
+    resourcegroup      = module.spoke_aks.noderg
+    dnszonename        = module.spoke_postgres_db.postgres-pvt-dns
+    vnetid             = "/subscriptions/fadc0c41-ad76-4df0-8560-a4e844567514/resourceGroups/jc-buildagent-rg/providers/Microsoft.Network/virtualNetworks/jc-buildagent-vmss-vnet"
+    tags               = local.common_tags
+}
+
 # private DNS for storage account created in hub linking with spoke vnet.
 module "blob_hub_dns_to_spoke_link" {
     source             = "../module-az-dns-zone-link"

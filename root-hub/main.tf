@@ -285,6 +285,33 @@ module "hub-api" {
   depends_on            = [ module.hub_apim ]
 }
 
+
+# create Websocket API for Dev
+
+module "websocket-api-dev" {
+  source                = "../module-az-api-websocket"
+  name                  = "websocket-api-dev"
+  resourcegroup         = module.hub_rg.name
+  apim-name             = module.hub_apim.apim-name
+  display-name          = "websocket-api-dev"
+  path                  = "ws-dev"
+  service_url           = "ws://10.56.16.34"
+#   policy_file           = "websocket.xml"
+  depends_on            = [module.hub_apim]
+}
+
+module "websocket-api-uat" {
+  source                = "../module-az-api-websocket"
+  name                  = "websocket-api-uat"
+  resourcegroup         = module.hub_rg.name
+  apim-name             = module.hub_apim.apim-name
+  display-name          = "websocket-api-uat"
+  path                  = "ws-uat"
+  service_url           = "ws://10.57.16.34"
+#   policy_file           = "websocket.xml"
+  depends_on            = [module.hub_apim]
+}
+
 # create API operations
 module "hub-api-operation" {
   source                = "../module-az-api-operation"
@@ -346,14 +373,27 @@ module "hub_app_gw" {
     appgw_publicip     = module.hub_appgw_public_ip.id
     backendfqdns       = module.hub_apim.apim-pvt-ip
     http_host_names    = ["*.enftbazudev.jaspercolin.com"]
-    probepath          = "/api/trial-and-demo/v1/health"
-    probedomain        = "api-admin-dev.enftbazudev.jaspercolin.com"
+    probepath          = "/api/assessment/v1/health"
+    probedomain        = "api-client-dev.enftbazudev.jaspercolin.com"
     priority           = 1
     #cert_data          = filebase64("../certs/STAR-enftbazudev-jaspercolin-com-jul2025.pfx")
     cert_data          = module.enftbazudev_cert.secret_id
     cert_password      = module.cert_password.value
     zones              = [1, 2, 3]
     waf-policy-id      = module.waf.waf-policy-id
+
+      # NEW: WebSocket configuration
+    enable_websocket        = true
+    nginx_dev_ingress_ip    = "10.56.16.34"
+    websocket_host_name     = "api-client-dev.enftbazudev.jaspercolin.com"
+    nginx_dev_probe_host    = "api-client-dev.enftbazudev.jaspercolin.com"
+    nginx_dev_probe_path    = "/api/assessment/v1/health"
+
+      # UAT WebSocket configuration
+    nginx_uat_ingress_ip     = "10.57.16.34"
+    websocket_uat_host_name  = "api-client-uat.enftbazudev.jaspercolin.com"
+    nginx_uat_probe_host     = "api-client-uat.enftbazudev.jaspercolin.com"
+    nginx_uat_probe_path     = "/api/assessment/v1/health"
 
 }
 

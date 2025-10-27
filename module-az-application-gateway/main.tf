@@ -206,14 +206,28 @@ resource "azurerm_application_gateway" "network" {
   # - Path-based routing handled by APIM, not gateway
   # - Priority determines rule evaluation order
 
+
+###  ORIGINAL ROUTING RULE ####
+  # request_routing_rule {
+  #   name                       = local.request_routing_rule_name
+  #   priority                   = var.priority
+  #   rule_type                  = "Basic"
+  #   http_listener_name         = local.listener_name
+  #   backend_address_pool_name  = local.backend_address_pool_name
+  #   backend_http_settings_name = local.http_setting_name
+  # }
+
+  # MODIFIED: Change to path-based routing
   request_routing_rule {
-    name                       = local.request_routing_rule_name
-    priority                   = var.priority
-    rule_type                  = "Basic"
-    http_listener_name         = local.listener_name
-    backend_address_pool_name  = local.backend_address_pool_name
-    backend_http_settings_name = local.http_setting_name
+    name                        = local.request_routing_rule_name
+    priority                    = var.priority
+    rule_type                   = "PathBasedRouting"
+    http_listener_name          = local.listener_name
+    url_path_map_name           = local.nginx-path-map-name
+    backend_address_pool_name   = local.backend_address_pool_name
+    backend_http_settings_name  = local.http_setting_name
   }
+
 
 # ==========================================
   # Health Probe Configuration
@@ -246,4 +260,116 @@ resource "azurerm_application_gateway" "network" {
       status_code = ["200-399"]
     }
   }
+
+  ############## WEB SOCKET MODIFICATION #################
+
+
+  # DEV #
+  backend_address_pool {
+    name         = local.nginx-dev-backend-pool
+    ip_addresses = [var.nginx_dev_ingress_ip]
+  }
+
+  backend_http_settings {
+    name                                = local.nginx-dev-backend-settings
+    cookie_based_affinity               = "Disabled"
+    port                                = 80
+    protocol                            = "Http"
+    request_timeout                     = 180
+    pick_host_name_from_backend_address = false
+    host_name                           = var.websocket_host_name
+    probe_name                          = local.nginx-dev-probe_name
+    connection_draining {
+      enabled           = false
+      drain_timeout_sec = 500
+    }    
+  }
+
+
+
+  probe {
+  name                                      = local.nginx-dev-probe_name
+  host                                      = var.nginx_dev_probe_host
+  interval                                  = 30
+  timeout                                   = 30
+  unhealthy_threshold                       = 3
+  path                                      = var.nginx_dev_probe_path
+  pick_host_name_from_backend_http_settings = false
+  protocol                                  = "Http"
+  port                                      = 80
+  
+  match {
+    status_code = ["200-399"]
+  }
+}
+
+
+# UAT WEBSOCKET #
+
+backend_address_pool {
+  name         = local.nginx-uat-backend-pool
+  ip_addresses = [var.nginx_uat_ingress_ip]
+}
+
+backend_http_settings {
+  name                                = local.nginx-uat-backend-settings
+  cookie_based_affinity               = "Disabled"
+  port                                = 80
+  protocol                            = "Http"
+  request_timeout                     = 180
+  pick_host_name_from_backend_address = false
+  host_name                           = var.websocket_uat_host_name
+  probe_name                          = local.nginx-uat-probe_name
+  connection_draining {
+    enabled           = false
+    drain_timeout_sec = 500
+  }    
+}
+
+probe {
+  name                                      = local.nginx-uat-probe_name
+  host                                      = var.nginx_uat_probe_host
+  interval                                  = 30
+  timeout                                   = 30
+  unhealthy_threshold                       = 3
+  path                                      = var.nginx_uat_probe_path
+  pick_host_name_from_backend_http_settings = false
+  protocol                                  = "Http"
+  port                                      = 80
+  
+  match {
+    status_code = ["200-399"]
+  }
+}
+
+
+############## URL PATH MAP WITH BOTH DEV AND UAT #################
+  url_path_map {
+    name                               = local.nginx-path-map-name
+    default_backend_address_pool_name  = local.backend_address_pool_name
+    default_backend_http_settings_name = local.http_setting_name
+
+     # DEV WebSocket path rule
+    path_rule {
+      name                       = "websocket-direct-to-nginx-dev"
+      paths                      = ["/api/conference-schedule/v1/ws-dev/*"]
+      backend_address_pool_name  = local.nginx-dev-backend-pool
+      backend_http_settings_name = local.nginx-dev-backend-settings
+    }
+    # UAT WebSocket path rule
+    path_rule {
+      name                       = "websocket-direct-to-nginx-uat"
+      paths                      = ["/api/conference-schedule/v1/ws-uat/*"]
+      backend_address_pool_name  = local.nginx-uat-backend-pool
+      backend_http_settings_name = local.nginx-uat-backend-settings
+    }
+
+  }
+
+
+
+############# WEBSOCKET CUSTOM END HERE ######################
+
+
+
 }

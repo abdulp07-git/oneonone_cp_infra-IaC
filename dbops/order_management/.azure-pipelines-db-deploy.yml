@@ -1,0 +1,322 @@
+trigger: none
+pool: jc-agentpool
+
+variables:
+  # Hardcoded variables for testing purposes
+  # TODO: Move these to Azure Key Vault or Variable Groups for production
+  POSTGRES_HOST: 'jc-dev-app-postgresql.postgres.database.azure.com'
+  POSTGRES_PORT: '5432'
+  POSTGRES_DB: 'order_management'
+  POSTGRES_USER: 'dbadmin'
+  POSTGRES_PASSWORD: 'oVvPde5wptN3JDe$'  # WARNING: Not secure for production!
+  # Define the base path where SQL files are located
+  DB_BASE_PATH: 'dbops/order_management'
+
+stages:
+  - stage: ValidateScripts
+    displayName: 'Validate SQL Scripts'
+    jobs:
+      - job: Validate
+        displayName: 'Validate SQL Syntax'
+        steps:
+          - checkout: self
+            displayName: 'Checkout Repository'
+
+          - task: Bash@3
+            displayName: 'Debug - Show Current Directory and Files'
+            inputs:
+              targetType: 'inline'
+              script: |
+                echo "Current directory:"
+                pwd
+                echo ""
+                echo "Directory contents:"
+                ls -la
+                echo ""
+                echo "Looking for dbops folder:"
+                ls -la dbops/ || echo "dbops folder not found"
+                echo ""
+                echo "Looking for order_management folder:"
+                ls -la dbops/order_management/ || echo "order_management folder not found"
+
+          - task: Bash@3
+            displayName: 'Check SQL Files Exist'
+            inputs:
+              targetType: 'inline'
+              workingDirectory: '$(Build.SourcesDirectory)/$(DB_BASE_PATH)'
+              script: |
+                echo "Current working directory:"
+                pwd
+                echo ""
+                echo "Checking for SQL files..."
+                if [ ! -d "create" ]; then
+                  echo "Error: create directory not found"
+                  echo "Contents of current directory:"
+                  ls -la
+                  exit 1
+                fi
+                
+                file_count=$(find create -name "*.sql" | wc -l)
+                echo "Found $file_count SQL files"
+                
+                if [ $file_count -eq 0 ]; then
+                  echo "Error: No SQL files found"
+                  exit 1
+                fi
+
+          - task: Bash@3
+            displayName: 'List SQL Files to Execute'
+            inputs:
+              targetType: 'inline'
+              workingDirectory: '$(Build.SourcesDirectory)/$(DB_BASE_PATH)'
+              script: |
+                echo "SQL files will be executed in this order:"
+                find create -name "*.sql" | sort
+
+  - stage: DeployDatabase
+    displayName: 'Deploy to PostgreSQL'
+    dependsOn: ValidateScripts
+    condition: succeeded()
+    jobs:
+      - deployment: DeployDB
+        displayName: 'Deploy Database Schema'
+        environment: 'jc-app-deploy-dev'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  displayName: 'Checkout Repository'
+
+                - task: Bash@3
+                  displayName: 'Install PostgreSQL Client'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      echo "Installing PostgreSQL client..."
+                      sudo apt-get update
+                      sudo apt-get install -y postgresql-client
+
+                - task: Bash@3
+                  displayName: 'Test Database Connection'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      echo "Testing connection to PostgreSQL..."
+                      export PGPASSWORD='$(POSTGRES_PASSWORD)'
+                      psql -h $(POSTGRES_HOST) \
+                           -p $(POSTGRES_PORT) \
+                           -U $(POSTGRES_USER) \
+                           -d postgres \
+                           -c "SELECT version();"
+                      
+                      if [ $? -eq 0 ]; then
+                        echo "Connection successful!"
+                      else
+                        echo "Connection failed!"
+                        exit 1
+                      fi
+
+                - task: Bash@3
+                  displayName: 'Execute Database Creation Script'
+                  inputs:
+                    targetType: 'inline'
+                    workingDirectory: '$(Build.SourcesDirectory)/$(DB_BASE_PATH)'
+                    script: |
+                      echo "Creating database if not exists..."
+                      echo "Current directory: $(pwd)"
+                      echo ""
+                      export PGPASSWORD='$(POSTGRES_PASSWORD)'
+                      
+                      # Execute the database creation script
+                      psql -h $(POSTGRES_HOST) \
+                          -p $(POSTGRES_PORT) \
+                          -U $(POSTGRES_USER) \
+                          -d postgres \
+                          -f create/01_create_database.sql
+                      
+                      # Verify database exists
+                      echo ""
+                      echo "Verifying database exists..."
+                      DB_EXISTS=$(psql -h $(POSTGRES_HOST) \
+                                      -p $(POSTGRES_PORT) \
+                                      -U $(POSTGRES_USER) \
+                                      -d postgres \
+                                      -tAc "SELECT 1 FROM pg_database WHERE datname = 'order_management';")
+                      
+                      if [ "$DB_EXISTS" = "1" ]; then
+                        echo "✓ Database 'order_management' exists and is ready"
+                      else
+                        echo "✗ Database 'order_management' does not exist"
+                        exit 1
+                      fi
+
+                                - task: Bash@3
+                                  displayName: 'Execute Schema and Table Creation Scripts'
+                                  inputs:
+                                    targetType: 'inline'
+                                    workingDirectory: '$(Build.SourcesDirectory)/$(DB_BASE_PATH)'
+                                    script: |
+                                      echo "Executing all database scripts..."
+                                      echo "Current directory: $(pwd)"
+                                      echo ""
+                                      export PGPASSWORD='$(POSTGRES_PASSWORD)'
+                                      
+                                      # Execute scripts in order (excluding database creation)
+                                      for script in $(find create -name "*.sql" | sort | grep -v "01_create_database.sql"); do
+                                        echo "================================"
+                                        echo "Executing: $script"
+                                        echo "================================"
+                                        
+                                        psql -h $(POSTGRES_HOST) \
+                                            -p $(POSTGRES_PORT) \
+                                            -U $(POSTGRES_USER) \
+                                            -d $(POSTGRES_DB) \
+                                            -f "$script" \
+                                            -v ON_ERROR_STOP=1
+                                        
+                                        if [ $? -eq 0 ]; then
+                                          echo "✓ Script executed successfully: $script"
+                                        else
+                                          echo "✗ Script failed: $script"
+                                          exit 1
+                                        fi
+                                      done
+                                      
+                                      echo "All scripts executed successfully!"
+
+                - task: Bash@3
+                  displayName: 'Execute Functions'
+                  inputs:
+                    targetType: 'inline'
+                    workingDirectory: '$(Build.SourcesDirectory)/$(DB_BASE_PATH)'
+                    script: |
+                      echo "Creating functions..."
+                      echo "Current directory: $(pwd)"
+                      echo ""
+                      export PGPASSWORD='$(POSTGRES_PASSWORD)'
+                      
+                      if [ -d "function" ]; then
+                        echo "Function directory found, executing scripts..."
+                        for script in $(find function -name "*.sql" | sort); do
+                          echo "Executing: $script"
+                          psql -h $(POSTGRES_HOST) \
+                               -p $(POSTGRES_PORT) \
+                               -U $(POSTGRES_USER) \
+                               -d $(POSTGRES_DB) \
+                               -f "$script" \
+                               -v ON_ERROR_STOP=1
+                          
+                          if [ $? -eq 0 ]; then
+                            echo "✓ Function script executed: $script"
+                          else
+                            echo "✗ Function script failed: $script"
+                            exit 1
+                          fi
+                        done
+                      else
+                        echo "No function directory found, skipping..."
+                      fi
+
+                - task: Bash@3
+                  displayName: 'Execute Procedures'
+                  inputs:
+                    targetType: 'inline'
+                    workingDirectory: '$(Build.SourcesDirectory)/$(DB_BASE_PATH)'
+                    script: |
+                      echo "Creating procedures..."
+                      echo "Current directory: $(pwd)"
+                      echo ""
+                      export PGPASSWORD='$(POSTGRES_PASSWORD)'
+                      
+                      if [ -d "procedure" ]; then
+                        echo "Procedure directory found, executing scripts..."
+                        for script in $(find procedure -name "*.sql" | sort); do
+                          echo "Executing: $script"
+                          psql -h $(POSTGRES_HOST) \
+                               -p $(POSTGRES_PORT) \
+                               -U $(POSTGRES_USER) \
+                               -d $(POSTGRES_DB) \
+                               -f "$script" \
+                               -v ON_ERROR_STOP=1
+                          
+                          if [ $? -eq 0 ]; then
+                            echo "✓ Procedure script executed: $script"
+                          else
+                            echo "✗ Procedure script failed: $script"
+                            exit 1
+                          fi
+                        done
+                      else
+                        echo "No procedure directory found, skipping..."
+                      fi
+
+                - task: Bash@3
+                  displayName: 'Verify Deployment'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      echo "Verifying database deployment..."
+                      export PGPASSWORD='$(POSTGRES_PASSWORD)'
+                      
+                      echo "================================"
+                      echo "Checking if database exists:"
+                      echo "================================"
+                      psql -h $(POSTGRES_HOST) \
+                           -p $(POSTGRES_PORT) \
+                           -U $(POSTGRES_USER) \
+                           -d postgres \
+                           -c "SELECT datname FROM pg_database WHERE datname = '$(POSTGRES_DB)';"
+                      
+                      echo ""
+                      echo "================================"
+                      echo "List of schemas:"
+                      echo "================================"
+                      psql -h $(POSTGRES_HOST) \
+                           -p $(POSTGRES_PORT) \
+                           -U $(POSTGRES_USER) \
+                           -d $(POSTGRES_DB) \
+                           -c "SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;"
+                      
+                      echo ""
+                      echo "================================"
+                      echo "List of tables in 'app' schema:"
+                      echo "================================"
+                      psql -h $(POSTGRES_HOST) \
+                           -p $(POSTGRES_PORT) \
+                           -U $(POSTGRES_USER) \
+                           -d $(POSTGRES_DB) \
+                           -c "SELECT table_schema, table_name FROM information_schema.tables WHERE table_schema = 'app' ORDER BY table_name;"
+                      
+                      echo ""
+                      echo "================================"
+                      echo "Check master data records:"
+                      echo "================================"
+                      psql -h $(POSTGRES_HOST) \
+                           -p $(POSTGRES_PORT) \
+                           -U $(POSTGRES_USER) \
+                           -d $(POSTGRES_DB) \
+                           -c "SELECT 'order_status_master' as table_name, COUNT(*) as record_count FROM app.order_status_master;"
+                      
+                      echo ""
+                      echo "================================"
+                      echo "List of functions in 'app' schema:"
+                      echo "================================"
+                      psql -h $(POSTGRES_HOST) \
+                           -p $(POSTGRES_PORT) \
+                           -U $(POSTGRES_USER) \
+                           -d $(POSTGRES_DB) \
+                           -c "SELECT routine_schema, routine_name, routine_type FROM information_schema.routines WHERE routine_schema = 'app' ORDER BY routine_name;"
+                      
+                      echo ""
+                      echo "✓ Deployment verification complete!"
+
+                - task: Bash@3
+                  displayName: 'Cleanup'
+                  condition: always()
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      # Clear password from environment
+                      unset PGPASSWORD
+                      echo "Cleanup completed"

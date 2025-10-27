@@ -1,0 +1,105 @@
+trigger:
+- main
+
+pool: jc-agentpool
+
+variables:
+  awsRegion: 'ap-south-1'
+  #hub_cidr = "10.0.0.0/16"
+  #spokes_cidrs: '{ dev = "10.10.0.0/16", uat = "10.30.0.0/16" }'
+  tfPlanFile: 'tfplan'
+  parallelism: '25'
+  aws.rolecredential.maxduration: '3600'
+
+stages:
+- stage: terraform_plan
+  displayName: 'Plan'
+  jobs:
+  - job: tf_plan
+    displayName: 'TF Plan'
+    steps:
+    - checkout: self
+      persistCredentials: true
+
+    - task: TerraformInstaller@1
+      displayName: 'Install Terraform'
+      inputs:
+        terraformVersion: 'latest'
+
+    # Acquire temporary AWS creds from your OIDC-based service connection
+    - task: AWSCLI@1
+      displayName: 'Configure AWS credentials (OIDC)'
+      inputs:
+        awsCredentials: 'aws-oidc-federation'
+        regionName: '$(awsRegion)'
+        awsCommand: 'sts get-caller-identity'
+
+    - task: TerraformCLI@0
+      displayName: 'Init'
+      inputs:
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)'
+      env:
+        AWS_REGION: $(awsRegion)
+
+    - task: TerraformCLI@0
+      displayName: 'Plan'
+      inputs:
+        command: 'plan'
+        commandOptions: '-out=$(tfPlanFile) -parallelism=$(parallelism)'
+        workingDirectory: '$(System.DefaultWorkingDirectory)'
+      env:
+        AWS_REGION: $(awsRegion)
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish TF Plan'
+      inputs:
+        ArtifactName: '$(tfPlanFile)'
+        PathtoPublish: '$(System.DefaultWorkingDirectory)/$(tfPlanFile)'
+
+# - stage: terraform_apply
+#   displayName: 'Apply'
+#   dependsOn:
+#     - terraform_plan
+#   jobs:
+#   - job: tf_apply
+#     displayName: 'TF Apply'
+#     steps:
+#     - checkout: self
+#       persistCredentials: true
+
+#     - task: TerraformInstaller@1
+#       displayName: 'Install Terraform'
+#       inputs:
+#         terraformVersion: 'latest'
+
+#     - task: DownloadPipelineArtifact@2
+#       displayName: 'Download TF Plan'
+#       inputs:
+#         artifactName: '$(tfPlanFile)'
+#         path: '$(System.DefaultWorkingDirectory)'
+
+    # Re-acquire OIDC creds for this job
+    - task: AWSCLI@1
+      displayName: 'Configure AWS credentials (OIDC)'
+      inputs:
+        awsCredentials: 'aws-oidc-federation'
+        regionName: '$(awsRegion)'
+        awsCommand: 'sts get-caller-identity'
+
+    - task: TerraformCLI@0
+      displayName: 'Re-Init'
+      inputs:
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)'
+      env:
+        AWS_REGION: $(awsRegion)
+
+    - task: TerraformCLI@0
+      displayName: 'Apply (from plan)'
+      inputs:
+        command: 'apply'
+        commandOptions: '$(tfPlanFile) -auto-approve'
+        workingDirectory: '$(System.DefaultWorkingDirectory)'
+      env:
+        AWS_REGION: $(awsRegion)

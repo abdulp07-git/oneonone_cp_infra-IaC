@@ -69,6 +69,7 @@ build {
     scripts = [
       "install.sh",
       "install-az-cli.sh",
+      "install-aws-cli.sh",
       "install-kubectl.sh",
       "install-helm.sh",
       "install-terraform.sh",

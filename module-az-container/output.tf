@@ -51,7 +51,7 @@ output "name" {
        Frontend apps reference this to construct blob URLs.
        
        Example (React app):
-       const STORAGE_URL = `https://cdn.domain.com/dev/${containerName}/images/logo.png`
+       const STORAGE_URL = `https://cdn.domain.com/dev/{containerName}/images/logo.png`
     
     4. CI/CD Pipelines:
        Deployment pipelines use this to upload build artifacts.

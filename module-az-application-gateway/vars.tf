@@ -251,6 +251,21 @@ locals {
   request_routing_rule_name      = "${var.name}-rqrt"
   redirect_configuration_name    = "${var.name}-rdrcfg"
   be-health-probe                = "be-health-probe"
+
+  # Websocker Dev
+  nginx-dev-backend-pool         = "${var.name}-nginx-dev-beap"
+  nginx-dev-backend-settings     = "${var.name}-nginx-dev-be-htst"
+  nginx-dev-probe_name           = "${var.name}-nginx-dev-probe"
+
+  # Websocker UAT
+  nginx-uat-backend-pool         = "${var.name}-nginx-uat-beap"
+  nginx-uat-backend-settings     = "${var.name}-nginx-uat-be-htst"
+  nginx-uat-probe_name           = "${var.name}-nginx-uat-probe"
+
+  # Path map for dev and UAT
+  nginx-path-map-name            = "${var.name}-nginx-dev-path-map"
+
+
 }
 
 variable "waf-policy-id" {
@@ -267,3 +282,63 @@ variable "waf-policy-id" {
   EOT
   type = string
 }
+
+#######################################
+# NEW: WebSocket/Nginx variables
+variable "nginx_dev_ingress_ip" {
+  type        = string
+  description = "IP address of Nginx ingress controller"
+  default     = ""
+}
+
+variable "websocket_host_name" {
+  type        = string
+  description = "Host name for WebSocket backend"
+  default     = ""
+}
+
+variable "nginx_dev_probe_host" {
+  type        = string
+  description = "Host name for Nginx health probe"
+  default     = ""
+}
+
+variable "nginx_dev_probe_path" {
+  type        = string
+  description = "Path for Nginx health probe"
+  default     = "/api/trial-and-demo/v1/health"
+}
+
+variable "enable_websocket" {
+  type        = bool
+  description = "Enable WebSocket support with direct Nginx routing"
+  default     = false
+}
+
+
+# UAT WebSocket variables (new)
+variable "nginx_uat_ingress_ip" {
+  type        = string
+  description = "IP address of Nginx ingress controller for UAT"
+  default     = ""
+}
+
+variable "websocket_uat_host_name" {
+  type        = string
+  description = "Host name for WebSocket backend - UAT"
+  default     = ""
+}
+
+variable "nginx_uat_probe_host" {
+  type        = string
+  description = "Host name for Nginx health probe - UAT"
+  default     = ""
+}
+
+variable "nginx_uat_probe_path" {
+  type        = string
+  description = "Path for Nginx health probe - UAT"
+  default     = "/api/trial-and-demo/v1/health"
+}
+
+############## WEBSOCKET VARIABLE END HERE #############

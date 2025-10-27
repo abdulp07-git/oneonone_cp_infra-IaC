@@ -77,7 +77,6 @@ variable "hub_cird_map" {
 
 variable "api_operations" {
   default = [
-  
   {
     name   = "api-get"
     method = "GET"

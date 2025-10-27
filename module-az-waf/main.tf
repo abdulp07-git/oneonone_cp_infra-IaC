@@ -519,6 +519,40 @@ custom_rules {
     }
 
 
+
+    # CSRF cookie (scoped)
+  exclusion {
+    match_variable          = "RequestCookieNames"
+    selector                = "next-auth.csrf-token"
+    selector_match_operator = "Equals"
+
+    excluded_rule_set {
+      type    = "OWASP"
+      version = "3.2"
+
+      # Add one or more groups that actually fire in logs
+      rule_group { rule_group_name = "REQUEST-942-APPLICATION-ATTACK-SQLI" }
+      rule_group { rule_group_name = "REQUEST-941-APPLICATION-ATTACK-XSS" }
+      # rule_group { rule_group_name = "REQUEST-920-PROTOCOL-ENFORCEMENT" } # only if seen
+    }
+  }
+
+  # Session cookie chunks (scoped)
+  exclusion {
+    match_variable          = "RequestCookieNames"
+    selector                = "next-auth.session-token."
+    selector_match_operator = "StartsWith"
+
+    excluded_rule_set {
+      type    = "OWASP"
+      version = "3.2"
+      rule_group { rule_group_name = "REQUEST-942-APPLICATION-ATTACK-SQLI" }
+      rule_group { rule_group_name = "REQUEST-941-APPLICATION-ATTACK-XSS" }
+      # rule_group { rule_group_name = "REQUEST-920-PROTOCOL-ENFORCEMENT" } # only if seen
+    }
+  }
+
+
     # ==========================================
     # OWASP Core Rule Set 3.2
     # ==========================================
